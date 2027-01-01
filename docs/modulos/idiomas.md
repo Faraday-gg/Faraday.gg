@@ -72,6 +72,7 @@ return {error:t`Te faltan ${n} faradios`};
 | --- | --- | --- |
 | Textos de pantallas y del servidor | `idiomas/en/<espacio>.json`: `{"clave en español": "English"}` | `scripts/idiomas.mjs juntar` hace con ellos `dist/i18n/en.js` y `lib/idiomas-en.mjs` |
 | Preguntas del reto y del archivo | `content/en/jornadas/`, `content/en/archivo/`, `content/en/piloto/` (un archivo por día) y `content/en/banco-base.json` | El servidor las superpone a la pregunta en español |
+| Preguntas y temas que ya solo están en la web | `content/en/solo-web.json` | Igual |
 | Traza | `content/en/tendencias*.json`, con el mismo nombre que el archivo en español | Igual |
 | Ascensión | `content/en/ascension.json` (lo general) y `content/en/ascension/<categoría>.json` | Igual |
 | Páginas legales | `dist/legal/en/` | Enlaces del juego cuando está en inglés |
@@ -108,6 +109,22 @@ Mismo nombre de archivo que el día en español. Solo lleva lo que se lee; nunca
 - Las listas (`sources`, `steps`, `rows`) llevan los mismos elementos y en el mismo orden que en español. Un campo que no existe en español no se pone.
 - `content/en/banco-base.json` es `{"questions": {…}}`, con la misma forma.
 - El nombre del día («Lunes») no va: lo pone el servidor.
+
+### Lo que ya solo está en la web
+
+La web conserva preguntas que el repositorio no tiene: las de plantilla (`daily-v1-…`) de siete días de noviembre de 2026 y las que se jugaron con otro enunciado o se han corregido con `content/correcciones-web.json`. Su inglés está en `content/en/solo-web.json`, que lleva también el español publicado porque no hay otro sitio de donde leerlo:
+
+```json
+{
+  "days": {"2026-11-16": {"es": "<tema publicado>", "en": "…"}},
+  "questions": {"<id>": {"es": {"revision": 1, "title": "…", "…": "…"}, "en": {"revision": 1, "title": "…", "…": "…"}}}
+}
+```
+
+- `es` y `en` tienen la misma forma que una pregunta de un día. `es` solo sirve para casar y para comprobar: nunca se enseña ni se publica.
+- Vale la regla de siempre: mismo identificador, misma `revision` y mismo título. El tema, para su día y si es el mismo.
+- **Quien añada o cambie una corrección en `content/correcciones-web.json` cambia aquí `es` y `en`** con la revisión nueva. El comprobador da error si no cuadran.
+- Si lo publicado cambia por otro camino, esa pregunta vuelve a salir en español y aquí no avisa nadie.
 
 ### Las unidades en inglés
 
@@ -152,7 +169,7 @@ node scripts/idiomas-contenido.mjs content/en/jornadas/2027-01-01.json   # forma
 
 ## Qué no se traduce
 
-- Las preguntas de plantilla (`daily-v1-…`) que sigan publicadas de cuando no había jornadas a mano.
+- Las preguntas de plantilla (`daily-v1-…`) que no estén en `content/en/solo-web.json`. Solo saldría una nueva si faltara una jornada escrita a mano.
 - Lo que escriben los jugadores: nombres, chat y preguntas de la comunidad.
 - Los retos que escriba OpenAI: salen solo en español hasta que el generador escriba también el inglés.
 - La copia de respaldo `dist/questions.js`, que solo se ve si la API no contesta.

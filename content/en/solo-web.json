@@ -1,0 +1,2804 @@
+{
+  "days": {
+    "2026-11-16": {
+      "es": "Geometría playera · Charcutería orbital · Arte y papelería",
+      "en": "Beach geometry · Orbital deli · Art and stationery"
+    },
+    "2026-11-17": {
+      "es": "Alta cocina canaria · El césped, con extra de queso · París en material de oficina",
+      "en": "Canary Islands haute cuisine · The field, with extra cheese · Paris in office supplies"
+    },
+    "2026-11-19": {
+      "es": "La piscina de la última ronda · Café con cloro, sin cloro · Geometría playera",
+      "en": "The last-round pool · Pool coffee, hold the chlorine · Beach geometry"
+    },
+    "2026-11-22": {
+      "es": "La tapa más larga · Un baño antes de despegar · La piscina de la última ronda",
+      "en": "The longest tapa · A bath before takeoff · The last-round pool"
+    },
+    "2026-11-27": {
+      "es": "Geometría playera · Charcutería orbital · Arte y papelería",
+      "en": "Beach geometry · Orbital deli · Art and stationery"
+    },
+    "2026-11-28": {
+      "es": "Alta cocina canaria · El césped, con extra de queso · París en material de oficina",
+      "en": "Canary Islands haute cuisine · The field, with extra cheese · Paris in office supplies"
+    },
+    "2026-11-29": {
+      "es": "Arquitectura de emergencia · La tapa más larga · Un baño antes de despegar",
+      "en": "Emergency architecture · The longest tapa · A bath before takeoff"
+    }
+  },
+  "questions": {
+    "archivo-2026-10-06-1": {
+      "es": {
+        "revision": 1,
+        "tag": "Promociones en serie",
+        "title": "¿Cuántas promociones de cuatro años han pasado por la Universidad de Salamanca desde su fundación?",
+        "detail": "Una promoción nueva cada cuatro años, de 1218 a 2026, sin pausas ni cierres temporales.",
+        "unit": "promociones",
+        "math": "La Universidad de Salamanca se fundó en 1218. Hasta 2026 van 808 años: 808 ÷ 4 = 202 promociones.",
+        "assumptions": "Los estudios medievales no duraban cuatro años y hubo épocas de crisis; el modelo solo mide el paso del tiempo en «carreras».",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "Universidad de Salamanca · Historia",
+            "fact": "Alfonso IX de León creó en 1218 las «scholas Salamanticae», germen de la actual universidad."
+          }
+        ],
+        "reasoning": {
+          "heading": "Años de historia entre años de carrera",
+          "steps": [
+            "Salamanca es una de las universidades más antiguas de Europa: tiene unos ocho siglos.",
+            "800 ÷ 4 = 200 promociones. El orden es de un par de centenares.",
+            "Con la fundación de 1218 salen 808 años y 202 promociones justas. En la realidad, las carreras han cambiado mucho de duración a lo largo de los siglos."
+          ]
+        },
+        "image": {
+          "alt": "Fachada plateresca de las Escuelas Mayores de la Universidad de Salamanca"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "One class after another",
+        "title": "How many four-year graduating classes have gone through Spain's University of Salamanca since it was founded?",
+        "detail": "One new class every four years, from 1218 to 2026, with no breaks or temporary closures.",
+        "unit": "graduating classes",
+        "math": "The University of Salamanca was founded in 1218. By 2026, that's 808 years: 808 ÷ 4 = 202 classes.",
+        "assumptions": "Medieval studies didn't last four years, and there were times of crisis; the model only measures time in “degrees.”",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "University of Salamanca · History",
+            "fact": "In 1218, Alfonso IX of León created the “scholas Salamanticae,” the seed of today's university."
+          }
+        ],
+        "reasoning": {
+          "heading": "Years of history divided by years per degree",
+          "steps": [
+            "Salamanca is one of the oldest universities in Europe: it goes back about eight centuries.",
+            "800 ÷ 4 = 200 classes. We're talking about a couple hundred.",
+            "Counting from its founding in 1218, you get 808 years and exactly 202 classes. In reality, the length of a degree has changed a lot over the centuries."
+          ]
+        },
+        "image": {
+          "alt": "Plateresque facade of the Escuelas Mayores at the University of Salamanca"
+        }
+      }
+    },
+    "archivo-2026-10-06-2": {
+      "es": {
+        "revision": 1,
+        "tag": "Marismas reglamentarias",
+        "title": "¿Cuántos campos de fútbol cabrían en el Parque Nacional de Doñana?",
+        "detail": "Campos de 105 × 68 m, sin gradas ni aparcamiento. Solo el parque nacional, sin el parque natural que lo rodea.",
+        "unit": "campos",
+        "math": "Doñana ocupa 54.252 ha, es decir, 542.520.000 m². Un campo de 105 × 68 m mide 7.140 m². 542.520.000 ÷ 7.140 ≈ 75.983 campos.",
+        "assumptions": "Comparamos superficies sin tener en cuenta la forma. El campo de 105 × 68 m es una medida habitual, no la única permitida.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "Ministerio para la Transición Ecológica · Ficha del Parque Nacional de Doñana",
+            "fact": "Superficie total del parque nacional: 54.252 ha, con una zona periférica de protección de 74.278,95 ha."
+          }
+        ],
+        "reasoning": {
+          "heading": "Pasa las hectáreas a metros cuadrados",
+          "steps": [
+            "Doñana es enorme: decenas de miles de hectáreas. Un campo de fútbol tiene unos 0,7 ha.",
+            "Con 50.000 ha y 0,7 ha por campo salen unos 70.000 campos.",
+            "Con las 54.252 ha oficiales salen 75.983 campos. Si sumáramos la zona periférica de protección, la cifra más que se duplicaría."
+          ]
+        },
+        "image": {
+          "alt": "Marismas de Doñana con agua somera, vegetación baja y horizonte llano"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Regulation wetlands",
+        "title": "How many soccer fields would fit in Doñana National Park, in southern Spain?",
+        "detail": "Fields of 105 × 68 m, with no stands or parking lots. Only the national park, not the nature park around it.",
+        "unit": "fields",
+        "math": "Doñana covers 54,252 ha, or 542,520,000 m². A 105 × 68 m field measures 7,140 m². 542,520,000 ÷ 7,140 ≈ 75,983 fields.",
+        "assumptions": "We compare areas without considering their shape. A 105 × 68 m field is a common size, not the only one allowed.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "Ministry for the Ecological Transition, Spain · Doñana National Park fact sheet",
+            "fact": "Total area of the national park: 54,252 ha, with a peripheral protection zone of 74,278.95 ha."
+          }
+        ],
+        "reasoning": {
+          "heading": "Convert hectares to square meters",
+          "steps": [
+            "Doñana is huge: tens of thousands of hectares. A soccer field is about 0.7 ha.",
+            "With 50,000 ha and 0.7 ha per field, you get about 70,000 fields.",
+            "With the official 54,252 ha, you get 75,983 fields. If we added the peripheral protection zone, the number would more than double."
+          ]
+        },
+        "image": {
+          "alt": "Doñana marshes with shallow water, low vegetation, and a flat horizon"
+        }
+      }
+    },
+    "archivo-2026-10-06-3": {
+      "es": {
+        "revision": 2,
+        "tag": "Cuarto sin ascensor",
+        "title": "Viviendo en un cuarto sin ascensor, ¿cuántos metros subes al año?",
+        "detail": "Cuatro plantas por encima de la calle, dos subidas al día, todos los días del año, sin contar las veces que vuelves por las llaves. Supón 3 m por planta.",
+        "unit": "metros",
+        "math": "4 plantas × 3 m = 12 m por subida. 12 m × 2 subidas × 365 días = 8.760 m al año, casi 9 km de desnivel.",
+        "assumptions": "La altura entre plantas es un supuesto; varía según el edificio. Si no hay ascensor, el Código Técnico limita cada escalón a 17,5 cm, así que 3 m son al menos 18 peldaños.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "Código Técnico de la Edificación · DB SUA (Seguridad de utilización y accesibilidad)",
+            "fact": "En tramos rectos la huella mide 28 cm como mínimo; la contrahuella, entre 13 y 18,5 cm, y como máximo 17,5 cm cuando no hay ascensor como alternativa a la escalera."
+          }
+        ],
+        "reasoning": {
+          "heading": "Metros por subida, subidas por año",
+          "steps": [
+            "Un cuarto piso está a unos 12 metros de la calle. Subiendo dos veces al día, en un año salen miles de metros.",
+            "12 × 2 × 365 ≈ 8.800 m. El orden es de casi nueve kilómetros en vertical.",
+            "Con 3 m exactos por planta salen 8.760 m al año, más de 50.000 peldaños si cada uno mide como mucho 17,5 cm. Cada bajada extra por algo olvidado suma 12 m más."
+          ]
+        },
+        "calc": {
+          "intro": "Multiplicamos lo que subes cada vez por las subidas de un año.",
+          "rows": [
+            {
+              "label": "Plantas hasta casa",
+              "value": "4"
+            },
+            {
+              "label": "Altura de cada planta",
+              "value": "× 3 m"
+            },
+            {
+              "label": "Subidas al día",
+              "value": "× 2"
+            },
+            {
+              "label": "Días del año",
+              "value": "× 365"
+            }
+          ],
+          "result": "Metros al año"
+        },
+        "image": {
+          "alt": "Hueco de escalera de un edificio de viviendas visto desde abajo, con varios tramos de peldaños"
+        }
+      },
+      "en": {
+        "revision": 2,
+        "tag": "Four floors, no elevator",
+        "title": "If you live four floors up with no elevator, how many meters do you climb in a year?",
+        "detail": "Four floors above the street, two climbs a day, every day of the year, not counting the times you go back for your keys. Assume 3 m per floor.",
+        "unit": "meters",
+        "math": "4 floors × 3 m = 12 m per climb. 12 m × 2 climbs × 365 days = 8,760 m a year, almost 9 km straight up.",
+        "assumptions": "The height between floors is an assumption; it varies by building. With no elevator, Spain's building code caps each step at 17.5 cm, so 3 m means at least 18 steps.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "Código Técnico de la Edificación, Spain's building code · DB SUA (Safety of use and accessibility)",
+            "fact": "On straight flights, treads are at least 28 cm deep; risers are between 13 and 18.5 cm, and at most 17.5 cm when there is no elevator as an alternative to the stairs."
+          }
+        ],
+        "reasoning": {
+          "heading": "Meters per climb, climbs per year",
+          "steps": [
+            "Four floors up is about 12 meters above the street. Climbing twice a day adds up to thousands of meters in a year.",
+            "12 × 2 × 365 ≈ 8,800 m. That's on the order of nine vertical kilometers.",
+            "At exactly 3 m per floor, you get 8,760 m a year, more than 50,000 steps if each one is at most 17.5 cm. Every extra trip down for something you forgot adds another 12 m."
+          ]
+        },
+        "calc": {
+          "intro": "Multiply what you climb each time by the climbs in a year.",
+          "rows": [
+            {
+              "label": "Floors up to your door",
+              "value": "4"
+            },
+            {
+              "label": "Height of each floor",
+              "value": "× 3 m"
+            },
+            {
+              "label": "Climbs per day",
+              "value": "× 2"
+            },
+            {
+              "label": "Days in a year",
+              "value": "× 365"
+            }
+          ],
+          "result": "Meters per year"
+        },
+        "image": {
+          "alt": "Stairwell of an apartment building seen from below, with several flights of steps"
+        }
+      }
+    },
+    "archivo-2026-10-07-3": {
+      "es": {
+        "revision": 2,
+        "tag": "Ovillo cósmico",
+        "title": "Si estiraras todo el ADN de tu cuerpo, ¿cuántas veces irías de la Tierra al Sol?",
+        "detail": "Cada núcleo guarda unos dos metros de ADN enrollado como un cable de auriculares. Cuenta solo las células con núcleo y el viaje de ida, a la distancia media Tierra-Sol.",
+        "unit": "veces",
+        "math": "Un cuerpo adulto tiene unos 36 billones de células, pero solo unos 7 billones (7 × 10¹²) tienen núcleo. Cada núcleo de hombre guarda 2,05 m de ADN: 7 × 10¹² × 2,05 m ≈ 1,44 × 10¹³ m. Entre los 149.597.870.700 m que hay de media hasta el Sol salen unas 96 veces.",
+        "assumptions": "Usamos el recuento de 2023 para un hombre de 70 kg y suponemos que cada célula con núcleo tiene dos copias completas del ADN. Es una estimación con mucho margen: otro estudio, de 2016, contaba solo unos 3 billones de células con núcleo, que darían unas 41 veces. El ADN de cada núcleo femenino mide 2,08 m.",
+        "confidence": "Estimación científica + modelo",
+        "sources": [
+          {
+            "title": "Hatton y otros, PNAS 2023 · The human cell count and size distribution",
+            "fact": "El hombre de referencia tiene unos 36 billones de células: unos 29 billones son células de la sangre sin núcleo y unos 7 billones tienen núcleo."
+          },
+          {
+            "title": "Piovesan et al., BMC Research Notes 2019 · Europe PMC",
+            "fact": "El genoma nuclear diploide masculino mide 205,00 cm; el femenino, 208,23 cm."
+          },
+          {
+            "title": "Wikipedia · Astronomical unit",
+            "fact": "La unidad astronómica se define como 149.597.870.700 m exactos."
+          }
+        ],
+        "reasoning": {
+          "heading": "Primero el ovillo de una célula, luego el de todas",
+          "steps": [
+            "Una célula con núcleo guarda unos 2 m de ADN y el cuerpo tiene decenas de billones de células. Pero la mayoría son glóbulos rojos y plaquetas, que no tienen núcleo. Prueba con 10 billones: el hilo mediría 20 billones de metros.",
+            "El Sol está a unos 150.000 millones de metros. 20 billones entre 150.000 millones da algo más de 130: hablamos de unas cien idas, no de un par.",
+            "Con unos 7 billones de células con núcleo y 2,05 m en cada una salen unas 96 idas al Sol. Si contaras los 36 billones de células, el resultado sería cinco veces mayor: es el detalle que más pesa."
+          ]
+        },
+        "calc": {
+          "intro": "Sumamos el ADN de todas las células con núcleo y lo repartimos en viajes al Sol.",
+          "rows": [
+            {
+              "label": "Células con núcleo",
+              "value": "7.000.000.000.000"
+            },
+            {
+              "label": "ADN en cada núcleo",
+              "value": "× 2,05 m"
+            },
+            {
+              "label": "Distancia media al Sol",
+              "value": "÷ 149.597.870.700 m"
+            }
+          ],
+          "result": "Viajes de ida al Sol"
+        },
+        "image": {
+          "alt": "Modelo de bolas de la doble hélice del ADN, con los átomos en colores"
+        }
+      },
+      "en": {
+        "revision": 2,
+        "tag": "Cosmic ball of yarn",
+        "title": "If you stretched out all the DNA in your body, how many times could you go from Earth to the Sun?",
+        "detail": "Each nucleus holds about two meters of DNA, tangled up like an earphone cord. Count only cells with a nucleus and one-way trips, at the average Earth–Sun distance.",
+        "unit": "times",
+        "math": "An adult body has about 36 trillion cells, but only about 7 trillion (7 × 10¹²) have a nucleus. Each nucleus in a man holds 2.05 m of DNA: 7 × 10¹² × 2.05 m ≈ 1.44 × 10¹³ m. Divided by the average 149,597,870,700 m to the Sun, that's about 96 times.",
+        "assumptions": "We use the 2023 count for a 70 kg man and assume each cell with a nucleus has two complete copies of the DNA. It's an estimate with plenty of leeway: another study, from 2016, counted only about 3 trillion cells with a nucleus, which would give about 41 times. The DNA in each female nucleus measures 2.08 m.",
+        "confidence": "Scientific estimate + model",
+        "sources": [
+          {
+            "title": "Hatton et al., PNAS 2023 · The human cell count and size distribution",
+            "fact": "The reference man has about 36 trillion cells: about 29 trillion are blood cells without a nucleus and about 7 trillion have one."
+          },
+          {
+            "title": "Piovesan et al., BMC Research Notes 2019 · Europe PMC",
+            "fact": "The male diploid nuclear genome measures 205.00 cm; the female one, 208.23 cm."
+          },
+          {
+            "title": "Wikipedia · Astronomical unit",
+            "fact": "The astronomical unit is defined as exactly 149,597,870,700 m."
+          }
+        ],
+        "reasoning": {
+          "heading": "First one cell's ball of yarn, then all of them",
+          "steps": [
+            "A cell with a nucleus holds about 2 m of DNA, and the body has tens of trillions of cells. But most are red blood cells and platelets, which have no nucleus. Try 10 trillion: the thread would measure 20 trillion meters.",
+            "The Sun is about 150 billion meters away. 20 trillion divided by 150 billion is a little over 130: we're talking about a hundred or so one-way trips, not a couple.",
+            "With about 7 trillion cells with a nucleus and 2.05 m in each, you get about 96 one-way trips to the Sun. If you counted all 36 trillion cells, the result would be five times bigger: that's the detail that matters most."
+          ]
+        },
+        "calc": {
+          "intro": "Add up the DNA in every cell with a nucleus and divide it into trips to the Sun.",
+          "rows": [
+            {
+              "label": "Cells with a nucleus",
+              "value": "7,000,000,000,000"
+            },
+            {
+              "label": "DNA in each nucleus",
+              "value": "× 2.05 m"
+            },
+            {
+              "label": "Average distance to the Sun",
+              "value": "÷ 149,597,870,700 m"
+            }
+          ],
+          "result": "One-way trips to the Sun"
+        },
+        "image": {
+          "alt": "Ball model of the DNA double helix, with the atoms in different colors"
+        }
+      }
+    },
+    "archivo-2026-10-09-1": {
+      "es": {
+        "revision": 2,
+        "tag": "Esquí sin esquís",
+        "title": "Si bajaras andando por todas las pistas de Sierra Nevada, ¿cuántas horas tardarías?",
+        "detail": "Te olvidaste los esquís en casa, pero no el orgullo. Recorre a pie todas las pistas de la estación a 4 km/h, una sola vez cada una, y con remontes gratis para subir.",
+        "unit": "horas",
+        "math": "La estación suma 112,5 km esquiables. A 4 km/h: 112,5 ÷ 4 ≈ 28,1 horas.",
+        "assumptions": "Paso constante de 4 km/h cuesta abajo y sobre nieve, algo optimista. No cuenta el tiempo de subir en los remontes ni las paradas para recuperar el aliento. Usamos los kilómetros que publica la estación en su web en diciembre de 2026, con todas las pistas abiertas.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "Sierra Nevada · La estación",
+            "fact": "La estación tiene 112,5 km esquiables repartidos en 134 pistas."
+          }
+        ],
+        "reasoning": {
+          "heading": "Kilómetros de pista entre velocidad de paseo",
+          "steps": [
+            "Una gran estación española tiene del orden de cien kilómetros de pistas. Andando a 4 km/h, cada 4 km es una hora.",
+            "100 ÷ 4 = 25 horas: más de un día entero caminando, pero no una semana.",
+            "Con los 112,5 km de la estación salen 28,1 horas. Sobre nieve real irías más despacio que en asfalto, así que la cifra es un mínimo; si añades las colas del remonte, mejor reserva el fin de semana entero."
+          ]
+        },
+        "calc": {
+          "intro": "Repartimos los kilómetros de pistas a paso tranquilo.",
+          "rows": [
+            {
+              "label": "Kilómetros de pistas",
+              "value": "112,5 km"
+            },
+            {
+              "label": "Velocidad andando",
+              "value": "÷ 4 km/h"
+            }
+          ],
+          "result": "Horas andando"
+        },
+        "image": {
+          "alt": "Pistas nevadas de la estación de Sierra Nevada con esquiadores pequeños sobre la ladera"
+        }
+      },
+      "en": {
+        "revision": 2,
+        "tag": "Skiing without skis",
+        "title": "If you walked down every run at Sierra Nevada, Spain's southern ski resort, how many hours would it take?",
+        "detail": "You left your skis at home, but not your pride. Walk every run at the resort at 4 km/h, each one just once, with free lifts back up.",
+        "unit": "hours",
+        "math": "The resort has 112.5 km of ski runs. At 4 km/h: 112.5 ÷ 4 ≈ 28.1 hours.",
+        "assumptions": "A steady 4 km/h downhill and on snow, which is a bit optimistic. It doesn't count the time riding the lifts or stopping to catch your breath. We use the distance the resort lists on its website in December 2026, with every run open.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "Sierra Nevada · The resort",
+            "fact": "The resort has 112.5 km of ski runs across 134 trails."
+          }
+        ],
+        "reasoning": {
+          "heading": "Kilometers of runs divided by walking speed",
+          "steps": [
+            "A big Spanish ski resort has on the order of a hundred kilometers of runs. Walking at 4 km/h, every 4 km is an hour.",
+            "100 ÷ 4 = 25 hours: more than a full day of walking, but not a week.",
+            "With the resort's 112.5 km, you get 28.1 hours. On real snow you'd be slower than on pavement, so that's a minimum; if you add the lift lines, better set aside the whole weekend."
+          ]
+        },
+        "calc": {
+          "intro": "Divide the kilometers of runs by an easy pace.",
+          "rows": [
+            {
+              "label": "Kilometers of runs",
+              "value": "112.5 km"
+            },
+            {
+              "label": "Walking speed",
+              "value": "÷ 4 km/h"
+            }
+          ],
+          "result": "Hours of walking"
+        },
+        "image": {
+          "alt": "Snowy runs at the Sierra Nevada resort, with tiny skiers on the slope"
+        }
+      }
+    },
+    "archivo-2026-10-09-2": {
+      "es": {
+        "revision": 2,
+        "tag": "Ascensor de montaña",
+        "title": "¿A cuántos pisos por segundo te sube el teleférico de Fuente Dé?",
+        "detail": "En menos de cuatro minutos pasas del valle a lo alto de los Picos de Europa. Mide la subida en pisos de 3 m y reparte el desnivel por igual durante todo el trayecto.",
+        "unit": "pisos/s",
+        "math": "El teleférico salva 753 m de desnivel en 3 min 40 s, es decir, 220 s. 753 ÷ 220 ≈ 3,42 m/s. Con pisos de 3 m: 3,42 ÷ 3 ≈ 1,14 pisos por segundo.",
+        "assumptions": "Ganancia de altura uniforme durante todo el viaje. En realidad la cabina recorre unos 1.420 m de cable a unos 6,5 m/s de media, con una máxima de 10 m/s, y solo una parte de ese movimiento es vertical.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "Cantur · Folleto de Fuente Dé (PDF)",
+            "fact": "Desnivel de 753 m, trayecto de 3 min 40 s, unos 1.420 m de cable y velocidad máxima de 10 m/s."
+          }
+        ],
+        "reasoning": {
+          "heading": "Sube metros y luego tradúcelos a pisos",
+          "steps": [
+            "El teleférico salva unos 750 m de pared en unos 4 minutos, es decir, unos 240 segundos.",
+            "750 entre 240 da algo más de 3 m por segundo, justo un piso de 3 m cada segundo.",
+            "Con los 220 s exactos salen 3,42 m/s y 1,14 pisos por segundo. Como el cable va inclinado, la cabina avanza más rápido, a unos 6,5 m/s de media; la cifra vertical es la que notas en los oídos."
+          ]
+        },
+        "calc": {
+          "intro": "Repartimos la subida entre los segundos del viaje y la contamos en pisos.",
+          "rows": [
+            {
+              "label": "Desnivel",
+              "value": "753 m"
+            },
+            {
+              "label": "Duración del viaje",
+              "value": "÷ 220 s"
+            },
+            {
+              "label": "Altura de un piso",
+              "value": "÷ 3 m"
+            }
+          ],
+          "result": "Pisos por segundo"
+        },
+        "image": {
+          "alt": "Cabina del teleférico de Fuente Dé suspendida frente a la pared de roca de los Picos de Europa"
+        }
+      },
+      "en": {
+        "revision": 2,
+        "tag": "Mountain elevator",
+        "title": "How many floors per second does the Fuente Dé cable car, in northern Spain, take you up?",
+        "detail": "In under four minutes, you go from the valley to the heights of the Picos de Europa mountains. Measure the climb in 3 m floors and spread it evenly over the whole ride.",
+        "unit": "floors/s",
+        "math": "The cable car climbs 753 m in 3 min 40 s, or 220 s. 753 ÷ 220 ≈ 3.42 m/s. With 3 m floors: 3.42 ÷ 3 ≈ 1.14 floors per second.",
+        "assumptions": "A steady climb for the whole ride. In reality, the cabin travels about 1,420 m of cable at an average of about 6.5 m/s, with a top speed of 10 m/s, and only part of that motion is vertical.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "Cantur · Fuente Dé brochure (PDF)",
+            "fact": "A 753 m climb, a ride of 3 min 40 s, about 1,420 m of cable, and a top speed of 10 m/s."
+          }
+        ],
+        "reasoning": {
+          "heading": "Climb in meters, then convert to floors",
+          "steps": [
+            "The cable car climbs about 750 m of rock wall in about 4 minutes, or about 240 seconds.",
+            "750 divided by 240 is a little over 3 m per second, right around one 3 m floor every second.",
+            "With the exact 220 s, you get 3.42 m/s and 1.14 floors per second. Since the cable runs at an angle, the cabin moves faster, at about 6.5 m/s on average; the vertical figure is the one your ears notice."
+          ]
+        },
+        "calc": {
+          "intro": "Divide the climb by the seconds of the ride and count it in floors.",
+          "rows": [
+            {
+              "label": "Climb",
+              "value": "753 m"
+            },
+            {
+              "label": "Length of the ride",
+              "value": "÷ 220 s"
+            },
+            {
+              "label": "Height of one floor",
+              "value": "÷ 3 m"
+            }
+          ],
+          "result": "Floors per second"
+        },
+        "image": {
+          "alt": "Fuente Dé cable car cabin hanging in front of the rock face of the Picos de Europa"
+        }
+      }
+    },
+    "archivo-2026-10-11-1": {
+      "es": {
+        "revision": 2,
+        "tag": "Supersónico canario",
+        "title": "¿Cuántos minutos tardaría el Concorde en volar de Madrid a Gran Canaria a su velocidad de crucero?",
+        "detail": "El avión supersónico ya está jubilado, pero soñar es gratis. Vuela en línea recta entre los aeropuertos de Barajas y Gran Canaria a velocidad de crucero constante, sin despegue ni aterrizaje.",
+        "unit": "minutos",
+        "math": "La distancia ortodrómica entre los dos aeropuertos, calculada con sus coordenadas y un radio terrestre de 6.371 km, es de unos 1.765 km. A 2.150 km/h (Mach 2,02): 1.765 ÷ 2.150 × 60 ≈ 49,3 minutos.",
+        "assumptions": "Velocidad de crucero desde el primer al último kilómetro, sin subir, bajar ni esquivar restricciones: el Concorde solo podía ir supersónico sobre el mar. La distancia es la del arco de círculo máximo entre aeropuertos.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "Wikipedia · Concorde",
+            "fact": "Velocidad media de crucero de Mach 2,02 (2.150 km/h)."
+          },
+          {
+            "title": "Wikipedia · Madrid–Barajas Airport",
+            "fact": "Coordenadas del aeropuerto: 40,4722° N, 3,5608° O."
+          },
+          {
+            "title": "Wikipedia · Gran Canaria Airport",
+            "fact": "Coordenadas del aeropuerto: 27,9319° N, 15,3867° O."
+          }
+        ],
+        "reasoning": {
+          "heading": "Distancia entre velocidad, y luego a minutos",
+          "steps": [
+            "Un vuelo normal de Madrid a Gran Canaria dura casi tres horas a unos 800 km/h: la distancia ronda los 1.700-1.800 km.",
+            "El Concorde iba a unos 2.000 km/h, más del doble de rápido. 1.800 ÷ 2.000 = 0,9 horas, unos 54 minutos.",
+            "Con los 1.765 km de línea recta y 2.150 km/h salen 49,3 minutos. En la práctica sumarías unos 20-30 minutos de subida y bajada, y sobre la Península no podría ir supersónico."
+          ]
+        },
+        "calc": {
+          "intro": "Dividimos la distancia entre la velocidad y la pasamos a minutos.",
+          "rows": [
+            {
+              "label": "Distancia entre los aeropuertos",
+              "value": "1.764,81 km"
+            },
+            {
+              "label": "Velocidad de crucero",
+              "value": "÷ 2.150 km/h"
+            },
+            {
+              "label": "Minutos por hora",
+              "value": "× 60"
+            }
+          ],
+          "result": "Minutos de vuelo"
+        },
+        "image": {
+          "alt": "Concorde de Air France expuesto en el Museo del Aire y del Espacio de Le Bourget, con su morro afilado"
+        }
+      },
+      "en": {
+        "revision": 2,
+        "tag": "Supersonic to the Canaries",
+        "title": "At cruising speed, how many minutes would Concorde take to fly from Madrid to Gran Canaria, in the Canary Islands?",
+        "detail": "The supersonic jet is retired, but dreaming is free. Fly in a straight line between the Barajas and Gran Canaria airports at a constant cruising speed, with no takeoff or landing.",
+        "unit": "minutes",
+        "math": "The great-circle distance between the two airports, worked out from their coordinates and an Earth radius of 6,371 km, is about 1,765 km. At 2,150 km/h (Mach 2.02): 1,765 ÷ 2,150 × 60 ≈ 49.3 minutes.",
+        "assumptions": "Cruising speed from the first kilometer to the last, with no climbing, descending, or dodging restrictions: Concorde could only go supersonic over the sea. The distance is the great-circle arc between airports.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "Wikipedia · Concorde",
+            "fact": "Average cruising speed of Mach 2.02 (2,150 km/h)."
+          },
+          {
+            "title": "Wikipedia · Madrid–Barajas Airport",
+            "fact": "Airport coordinates: 40.4722° N, 3.5608° W."
+          },
+          {
+            "title": "Wikipedia · Gran Canaria Airport",
+            "fact": "Airport coordinates: 27.9319° N, 15.3867° W."
+          }
+        ],
+        "reasoning": {
+          "heading": "Distance divided by speed, then into minutes",
+          "steps": [
+            "A regular flight from Madrid to Gran Canaria takes almost three hours at about 800 km/h: the distance is around 1,700–1,800 km.",
+            "Concorde flew at about 2,000 km/h, more than twice as fast. 1,800 ÷ 2,000 = 0.9 hours, about 54 minutes.",
+            "With 1,765 km in a straight line and 2,150 km/h, you get 49.3 minutes. In practice you'd add about 20–30 minutes for the climb and descent, and it couldn't go supersonic over mainland Spain."
+          ]
+        },
+        "calc": {
+          "intro": "Divide the distance by the speed and convert it to minutes.",
+          "rows": [
+            {
+              "label": "Distance between the airports",
+              "value": "1,764.81 km"
+            },
+            {
+              "label": "Cruising speed",
+              "value": "÷ 2,150 km/h"
+            },
+            {
+              "label": "Minutes per hour",
+              "value": "× 60"
+            }
+          ],
+          "result": "Minutes of flight"
+        },
+        "image": {
+          "alt": "Air France Concorde on display at the Air and Space Museum in Le Bourget, with its pointed nose"
+        }
+      }
+    },
+    "archivo-2026-10-11-2": {
+      "es": {
+        "revision": 1,
+        "tag": "Flamencos de pie",
+        "title": "¿Cuántos flamencos cabrían en la Laguna de Fuente de Piedra si cada uno ocupara un metro cuadrado?",
+        "detail": "Es la laguna más grande de Andalucía y una guardería de flamencos famosa en toda Europa. Dale a cada flamenco un metro cuadrado para estar a la pata coja, con la laguna en su vaso completo.",
+        "unit": "flamencos",
+        "math": "El vaso de la laguna ocupa unas 1.475 ha. Una hectárea son 10.000 m². 1.475 × 10.000 = 14.750.000 m², así que caben 14,75 millones de flamencos.",
+        "assumptions": "Usamos la superficie del vaso lagunar, no la de la zona protegida (unas 8.912 ha). Un metro cuadrado por flamenco es una condición del juego: en una colonia real se apiñan mucho más.",
+        "confidence": "Dato oficial + modelo",
+        "sources": [
+          {
+            "title": "Junta de Andalucía · BOJA n.º 144 de 2013, Decreto 70/2013",
+            "fact": "«Con una superficie aproximada de 1.475 ha, es la laguna más grande de Andalucía»; la Reserva y su zona periférica suman unas 8.912 ha."
+          }
+        ],
+        "reasoning": {
+          "heading": "Pasa la laguna a metros cuadrados",
+          "steps": [
+            "Una laguna grande del interior puede medir unos 6 km de largo por 2 de ancho. Eso es un rectángulo de 12 km².",
+            "Un km² son un millón de m², así que 12 km² dan 12 millones de flamencos. Hablamos de millones, no de miles.",
+            "Con las 1.475 ha oficiales salen 14,75 millones de flamencos. La lámina de agua cambia mucho con las lluvias, así que este es el máximo con la laguna llena."
+          ]
+        },
+        "image": {
+          "alt": "Grupo de flamencos rosados en el agua somera de la Laguna de Fuente de Piedra"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Flamingos, standing room only",
+        "title": "How many flamingos would fit in Spain's Fuente de Piedra lagoon if each one took up one square meter?",
+        "detail": "It's the largest lagoon in Andalusia and a flamingo nursery famous all over Europe. Give each flamingo one square meter to stand on one leg, with the lagoon's whole basin full.",
+        "unit": "flamingos",
+        "math": "The lagoon basin covers about 1,475 ha. One hectare is 10,000 m². 1,475 × 10,000 = 14,750,000 m², so 14.75 million flamingos fit.",
+        "assumptions": "We use the area of the lagoon basin, not the protected area (about 8,912 ha). One square meter per flamingo is a condition of the game: in a real colony they pack in much tighter.",
+        "confidence": "Official figure + model",
+        "sources": [
+          {
+            "title": "Regional Government of Andalusia · BOJA No. 144 of 2013, Decree 70/2013",
+            "fact": "“With an approximate area of 1,475 ha, it is the largest lagoon in Andalusia”; the Reserve and its peripheral zone total about 8,912 ha."
+          }
+        ],
+        "reasoning": {
+          "heading": "Convert the lagoon to square meters",
+          "steps": [
+            "A large inland lagoon might be about 6 km long by 2 wide. That's a rectangle of 12 km².",
+            "One km² is a million m², so 12 km² gives 12 million flamingos. We're talking millions, not thousands.",
+            "With the official 1,475 ha, you get 14.75 million flamingos. The water level changes a lot with the rain, so this is the maximum with the lagoon full."
+          ]
+        },
+        "image": {
+          "alt": "Group of pink flamingos in the shallow water of the Fuente de Piedra lagoon"
+        }
+      }
+    },
+    "archivo-2026-10-11-3": {
+      "es": {
+        "revision": 1,
+        "tag": "Filtro de serie",
+        "title": "¿Cuántos litros de sangre pasan por tu hígado en un día?",
+        "detail": "Sin hacer ruido, el hígado recibe sangre de la arteria hepática y de la vena porta a todas horas. Usa un flujo constante de 1,5 litros por minuto, día y noche.",
+        "unit": "litros",
+        "math": "El flujo sanguíneo hepático total ronda los 1.200-1.800 ml/min. Con 1,5 L/min y 1.440 minutos al día: 1,5 × 1.440 = 2.160 litros.",
+        "assumptions": "Flujo constante de 1,5 L/min, punto medio del rango habitual en adultos en reposo. El flujo cambia con la postura, las comidas y el ejercicio. Contamos el volumen que pasa, no la sangre que tienes (unos 5 litros, que dan muchas vueltas).",
+        "confidence": "Rango fisiológico + modelo",
+        "sources": [
+          {
+            "title": "Deranged Physiology · Hepatic blood flow",
+            "fact": "Flujo hepático total de unos 1.200 ml/min, con un rango de 1.200-1.800 ml/min, aproximadamente el 20-25 % del gasto cardiaco."
+          }
+        ],
+        "reasoning": {
+          "heading": "Un caudal pequeño durante muchos minutos",
+          "steps": [
+            "El corazón bombea unos 5 litros por minuto y al hígado le toca una cuarta parte: algo más de 1 litro por minuto.",
+            "Un día tiene 1.440 minutos, casi 1.500. Con 1 L/min serían unos 1.500 litros; con 1,5 L/min, más de 2.000.",
+            "Con 1,5 L/min salen 2.160 litros al día, unas 14 bañeras de 150 litros. Si tomas el extremo bajo del rango (1,2 L/min) son 1.728 litros, y con el alto (1,8 L/min), 2.592."
+          ]
+        },
+        "image": {
+          "alt": "Ilustración del hígado humano con sus lóbulos y vasos sanguíneos"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Factory-installed filter",
+        "title": "How many liters of blood pass through your liver in a day?",
+        "detail": "Without making a sound, the liver takes in blood from the hepatic artery and the portal vein around the clock. Use a constant flow of 1.5 liters per minute, day and night.",
+        "unit": "liters",
+        "math": "Total blood flow through the liver is around 1,200–1,800 ml/min. At 1.5 L/min and 1,440 minutes a day: 1.5 × 1,440 = 2,160 liters.",
+        "assumptions": "A constant flow of 1.5 L/min, the midpoint of the usual range for adults at rest. The flow changes with posture, meals, and exercise. We count the volume that passes through, not the blood you have (about 5 liters, going around many times).",
+        "confidence": "Physiological range + model",
+        "sources": [
+          {
+            "title": "Deranged Physiology · Hepatic blood flow",
+            "fact": "Total liver blood flow of about 1,200 ml/min, with a range of 1,200–1,800 ml/min, approximately 20–25% of cardiac output."
+          }
+        ],
+        "reasoning": {
+          "heading": "A small flow over many minutes",
+          "steps": [
+            "The heart pumps about 5 liters per minute, and the liver gets a quarter of that: a little over 1 liter per minute.",
+            "A day has 1,440 minutes, almost 1,500. At 1 L/min that would be about 1,500 liters; at 1.5 L/min, more than 2,000.",
+            "At 1.5 L/min, you get 2,160 liters a day, about 14 bathtubs of 150 liters. Take the low end of the range (1.2 L/min) and it's 1,728 liters; the high end (1.8 L/min) gives 2,592."
+          ]
+        },
+        "image": {
+          "alt": "Illustration of the human liver with its lobes and blood vessels"
+        }
+      }
+    },
+    "archivo-2026-11-06-1": {
+      "es": {
+        "revision": 2,
+        "tag": "WhatsApp de 1850",
+        "title": "Si cada torre tardaba un minuto en repetir la señal, ¿cuántos minutos tardaba un mensaje del telégrafo óptico de Madrid a Irún?",
+        "detail": "Un mensaje viaja de torre en torre por la línea de Castilla de Mathé, y cada torrero tarda un minuto en copiarlo y repetirlo. Día despejado, sin niebla y con todos los torreros despiertos.",
+        "unit": "minutos",
+        "math": "La primera línea de Mathé, de Madrid a Irún, contaba con 52 torres. A un minuto por torre: 52 × 1 = 52 minutos.",
+        "assumptions": "Contamos un minuto por cada una de las 52 torres, incluida la de salida. El minuto por torre es un supuesto del juego. En la práctica, el tiempo dependía de lo largo que fuera el mensaje y de la niebla, que podía detenerlo.",
+        "confidence": "Dato histórico + modelo",
+        "sources": [
+          {
+            "title": "Lalana-Encinas y Santos y Ganges, revista TST n.º 45 (2021) · Las líneas del telégrafo óptico",
+            "fact": "La línea Madrid-Irún tenía 52 torres. Madoz contaba en 1847 que el Gobierno había tenido respuesta desde el extremo de la línea en dos o tres horas. Hacia 1850, la diligencia tardaba dos o tres días."
+          }
+        ],
+        "reasoning": {
+          "heading": "Cuenta torres, no kilómetros",
+          "steps": [
+            "De Madrid a Irún hay unos 450-500 km por carretera. Si las torres estaban a unos 10 km, harían falta unas 45-50.",
+            "Con unas 50 torres y un minuto por torre, el mensaje tardaría algo menos de una hora.",
+            "Con las 52 torres documentadas salen 52 minutos. En 1847 se contaba que el Gobierno había recibido respuesta desde el otro extremo en dos o tres horas, aunque la niebla podía detener el mensaje. Aun así, ganaba por goleada a los dos o tres días de la diligencia."
+          ]
+        },
+        "calc": {
+          "intro": "Sumamos el minuto que tarda cada torre de la línea.",
+          "rows": [
+            {
+              "label": "Torres de Madrid a Irún",
+              "value": "52"
+            },
+            {
+              "label": "Tiempo por torre",
+              "value": "× 1 min"
+            }
+          ],
+          "result": "Minutos de viaje"
+        },
+        "image": {
+          "alt": "Torre de telegrafía óptica de Torrelodones, un edificio cuadrado de piedra sobre un cerro con matorral"
+        }
+      },
+      "en": {
+        "revision": 2,
+        "tag": "WhatsApp, 1850 edition",
+        "title": "If each tower took one minute to repeat the signal, how many minutes did an optical telegraph message take from Madrid to Irún, on the French border?",
+        "detail": "A message travels from tower to tower along the Castile line built by Mathé, and each operator takes one minute to copy it and repeat it. A clear day, no fog, and every operator awake.",
+        "unit": "minutes",
+        "math": "Mathé's first line, from Madrid to Irún, had 52 towers. At one minute per tower: 52 × 1 = 52 minutes.",
+        "assumptions": "We count one minute for each of the 52 towers, including the first one. One minute per tower is an assumption of the game. In practice, the time depended on how long the message was and on the fog, which could stop it.",
+        "confidence": "Historical figure + model",
+        "sources": [
+          {
+            "title": "Lalana-Encinas and Santos y Ganges, TST journal No. 45 (2021) · The optical telegraph lines",
+            "fact": "The Madrid–Irún line had 52 towers. In 1847, Madoz wrote that the government had received a reply from the far end of the line in two or three hours. Around 1850, the stagecoach took two or three days."
+          }
+        ],
+        "reasoning": {
+          "heading": "Count towers, not kilometers",
+          "steps": [
+            "It's about 450–500 km by road from Madrid to Irún. If the towers were about 10 km apart, you'd need about 45–50.",
+            "With about 50 towers and one minute per tower, the message would take a little under an hour.",
+            "With the 52 documented towers, you get 52 minutes. In 1847, the government was said to have received a reply from the other end in two or three hours, although fog could stop the message. Even so, it crushed the stagecoach's two or three days."
+          ]
+        },
+        "calc": {
+          "intro": "Add up the minute each tower on the line takes.",
+          "rows": [
+            {
+              "label": "Towers from Madrid to Irún",
+              "value": "52"
+            },
+            {
+              "label": "Time per tower",
+              "value": "× 1 min"
+            }
+          ],
+          "result": "Minutes of travel"
+        },
+        "image": {
+          "alt": "Optical telegraph tower in Torrelodones, a square stone building on a scrubby hill"
+        }
+      }
+    },
+    "archivo-2026-11-06-2": {
+      "es": {
+        "revision": 2,
+        "tag": "Paso legionario",
+        "title": "A 30 km por jornada, ¿cuántos días tardaba una legión en ir de Mérida a Astorga por la Vía de la Plata?",
+        "detail": "Una legión en marcha por la calzada romana, con 30 km diarios de sandalia y sin días de descanso. Nada de atajos por la autovía.",
+        "unit": "días",
+        "math": "La Vía de la Plata recorría unos 463 km (313 millas romanas) entre Augusta Emerita (Mérida) y Asturica Augusta (Astorga). 463 ÷ 30 ≈ 15,4 días.",
+        "assumptions": "Ritmo constante de 30 km diarios y ningún día de descanso. Una legión con impedimenta podía ir más lenta, y un mensajero a caballo, mucho más deprisa.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "Junta de Castilla y León · La Vía de la Plata, de Benavente a Astorga",
+            "fact": "La Vía de la Plata llega a Astorga después de recorrer 313 millas romanas desde Emerita, unos 463 km."
+          }
+        ],
+        "reasoning": {
+          "heading": "Distancia entre jornada",
+          "steps": [
+            "Mérida y Astorga están en extremos opuestos del oeste peninsular: unos 450-500 km.",
+            "A 30 km por día, 450 km son 15 días; 500 km, casi 17. Dos semanas largas.",
+            "Con los 463 km de la calzada salen 15,4 días, así que el decimosexto día llegaban a Astorga. Con un día de descanso por semana, llegarían el día 18."
+          ]
+        },
+        "calc": {
+          "intro": "La longitud de la calzada, repartida en jornadas de marcha.",
+          "rows": [
+            {
+              "label": "De Mérida a Astorga",
+              "value": "463 km"
+            },
+            {
+              "label": "Marcha de cada día",
+              "value": "÷ 30 km"
+            }
+          ],
+          "result": "Días de marcha"
+        },
+        "image": {
+          "alt": "Dos caminantes con mochila por un camino de tierra recto de la Vía de la Plata, entre campos de girasoles"
+        }
+      },
+      "en": {
+        "revision": 2,
+        "tag": "Legionary pace",
+        "title": "At 30 km a day, how many days did a legion take to get from Mérida to Astorga on the Vía de la Plata, Roman Spain's western road?",
+        "detail": "A legion marching along the Roman road, with 30 km a day in sandals and no rest days. No shortcuts on the freeway.",
+        "unit": "days",
+        "math": "The Vía de la Plata ran about 463 km (313 Roman miles) between Augusta Emerita (Mérida) and Asturica Augusta (Astorga). 463 ÷ 30 ≈ 15.4 days.",
+        "assumptions": "A steady pace of 30 km a day and no rest days. A legion with its baggage could go slower, and a messenger on horseback, much faster.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "Regional Government of Castile and León · The Vía de la Plata, from Benavente to Astorga",
+            "fact": "The Vía de la Plata reaches Astorga after covering 313 Roman miles from Emerita, about 463 km."
+          }
+        ],
+        "reasoning": {
+          "heading": "Distance divided by a day's march",
+          "steps": [
+            "Mérida and Astorga are at opposite ends of western Spain: about 450–500 km.",
+            "At 30 km per day, 450 km is 15 days; 500 km, almost 17. A little over two weeks.",
+            "With the road's 463 km, you get 15.4 days, so they'd reach Astorga on the sixteenth day. With one rest day a week, they'd arrive on day 18."
+          ]
+        },
+        "calc": {
+          "intro": "The length of the road, split into days of marching.",
+          "rows": [
+            {
+              "label": "From Mérida to Astorga",
+              "value": "463 km"
+            },
+            {
+              "label": "Each day's march",
+              "value": "÷ 30 km"
+            }
+          ],
+          "result": "Days of marching"
+        },
+        "image": {
+          "alt": "Two walkers with backpacks on a straight dirt track of the Vía de la Plata, between fields of sunflowers"
+        }
+      }
+    },
+    "piloto-v2-4": {
+      "es": {
+        "revision": 3,
+        "tag": "El país hace cola",
+        "title": "Mientras tardas un minuto en encontrar tu tarjeta de embarque, ¿cuántos pasajeros pasan por los aeropuertos españoles?",
+        "detail": "Usa la media de todo 2025 de la red de Aena en España, a cualquier hora del día. Cuenta registros de pasajeros, no personas únicas.",
+        "unit": "pasajeros/min",
+        "math": "Aena registró 321.587.316 pasajeros en España en 2025. El año tuvo 365 × 24 × 60 = 525.600 minutos. Media: unos 612 pasajeros por minuto.",
+        "assumptions": "Media anual de 2025, el último año completo publicado; no es el tráfico observado en un minuto concreto. Una misma persona puede contar en varios viajes.",
+        "confidence": "Dato anual documentado",
+        "sources": [
+          {
+            "title": "Aena · Balance de pasajeros de 2025",
+            "fact": "La red de Aena en España cerró 2025 con 321.587.316 pasajeros."
+          }
+        ],
+        "reasoning": {
+          "heading": "Convierte un año entero en un minuto cualquiera",
+          "steps": [
+            "Piensa primero cuántos pasajeros pueden sumar grandes aeropuertos como Madrid y Barcelona, después añade los turísticos y el resto. Cientos de millones al año es una escala razonable.",
+            "Un año tiene algo más de medio millón de minutos. Si apostaras por 300 millones de registros anuales, la división mental 300.000.000 ÷ 500.000 da unos 600 por minuto.",
+            "El dato de Aena para España en 2025 es 321.587.316. Entre 525.600 minutos salen 611,85. No significa que pasen exactamente 612 en cada minuto ni que todos sean personas diferentes."
+          ]
+        },
+        "calc": {
+          "intro": "Repartimos los pasajeros de 2025 entre todos los minutos del año.",
+          "rows": [
+            {
+              "label": "Pasajeros en 2025",
+              "value": "321.587.316"
+            },
+            {
+              "label": "Días del año",
+              "value": "÷ 365"
+            },
+            {
+              "label": "Horas por día",
+              "value": "÷ 24"
+            },
+            {
+              "label": "Minutos por hora",
+              "value": "÷ 60"
+            }
+          ],
+          "result": "Pasajeros por minuto"
+        },
+        "image": {
+          "alt": "Interior de la terminal de Madrid-Barajas, con personas como referencia de escala"
+        }
+      },
+      "en": {
+        "revision": 3,
+        "tag": "A whole country in line",
+        "title": "While you spend a minute looking for your boarding pass, how many passengers pass through Spain's airports?",
+        "detail": "Use the average for all of 2025 across the Spanish network of Aena, the airport operator, at any time of day. Count passenger records, not unique people.",
+        "unit": "passengers/min",
+        "math": "Aena recorded 321,587,316 passengers in Spain in 2025. The year had 365 × 24 × 60 = 525,600 minutes. Average: about 612 passengers per minute.",
+        "assumptions": "Annual average for 2025, the last full year published; it isn't traffic observed in a particular minute. The same person can count on several trips.",
+        "confidence": "Documented annual figure",
+        "sources": [
+          {
+            "title": "Aena · 2025 passenger results",
+            "fact": "Aena's Spanish network closed 2025 with 321,587,316 passengers."
+          }
+        ],
+        "reasoning": {
+          "heading": "Turn a whole year into any given minute",
+          "steps": [
+            "First think how many passengers big airports like Madrid and Barcelona might add up to, then add the vacation ones and the rest. Hundreds of millions a year is a reasonable scale.",
+            "A year has a little over half a million minutes. If you guessed 300 million records a year, the mental division 300,000,000 ÷ 500,000 gives about 600 per minute.",
+            "Aena's figure for Spain in 2025 is 321,587,316. Divided by 525,600 minutes, you get 611.85. That doesn't mean exactly 612 pass through every minute, or that they're all different people."
+          ]
+        },
+        "calc": {
+          "intro": "Spread the 2025 passengers over every minute of the year.",
+          "rows": [
+            {
+              "label": "Passengers in 2025",
+              "value": "321,587,316"
+            },
+            {
+              "label": "Days in the year",
+              "value": "÷ 365"
+            },
+            {
+              "label": "Hours per day",
+              "value": "÷ 24"
+            },
+            {
+              "label": "Minutes per hour",
+              "value": "÷ 60"
+            }
+          ],
+          "result": "Passengers per minute"
+        },
+        "image": {
+          "alt": "Interior of the Madrid-Barajas terminal, with people for scale"
+        }
+      }
+    },
+    "piloto-v2-15": {
+      "es": {
+        "revision": 4,
+        "tag": "Gazpacho para todo el barrio",
+        "title": "¿Cuántos litros de gazpacho permitirían preparar los tomates de la Tomatina de 2024?",
+        "detail": "Modelo de receta: medio kilo de tomates por litro de gazpacho final. Imagina tomates aptos para cocinar y cero desperdicio; los de la fiesta no se destinan al consumo.",
+        "unit": "litros",
+        "math": "La noticia de ese día cifra los tomates en 120.000 kg. A 0,5 kg por litro final: 240.000 litros de gazpacho.",
+        "assumptions": "Receta ideal elegida para el cálculo. No describe un aprovechamiento real de los tomates usados en la batalla.",
+        "confidence": "Cifra de edición + modelo",
+        "sources": [
+          {
+            "title": "Europa Press, en Valencia Plaza · La Tomatina vuelve a teñir de rojo Buñol en su 77 edición",
+            "fact": "En la edición del 28 de agosto de 2024 se lanzaron más de 120.000 kg de tomate, que pagó la Diputación de Valencia."
+          }
+        ],
+        "reasoning": {
+          "heading": "Un camión de tomates ya sugiere toneladas",
+          "steps": [
+            "En la Tomatina no hablamos de unas cajas de mercado: hay varios camiones. Apostar por decenas o cientos de toneladas es una forma sensata de arrancar.",
+            "Si imaginas 100 toneladas y medio kilo de tomates por litro final de gazpacho, cada kilo daría dos litros. Por tanto, unos 100.000 kg llevarían a 200.000 litros.",
+            "La información de la edición de 2024 cifra los tomates en 120.000 kg. Bajo nuestra receta ideal de 0,5 kg por litro, salen 240.000 L. Es una comparación: los tomates usados en la fiesta no se reutilizan para cocinar."
+          ]
+        },
+        "calc": {
+          "intro": "Con medio kilo de tomate sale un litro de gazpacho.",
+          "rows": [
+            {
+              "label": "Tomates lanzados",
+              "value": "120.000 kg"
+            },
+            {
+              "label": "Tomate por litro",
+              "value": "÷ 0,5 kg"
+            }
+          ],
+          "result": "Litros de gazpacho"
+        },
+        "image": {
+          "alt": "Participantes durante la Tomatina de Buñol"
+        }
+      },
+      "en": {
+        "revision": 4,
+        "tag": "Gazpacho for the whole neighborhood",
+        "title": "How many liters of gazpacho could you make with the tomatoes from the 2024 Tomatina, Spain's giant tomato fight?",
+        "detail": "Recipe model: half a kilo of tomatoes per liter of finished gazpacho. Imagine tomatoes fit for cooking and zero waste; the ones at the festival aren't meant for eating.",
+        "unit": "liters",
+        "math": "That day's news report puts the tomatoes at 120,000 kg. At 0.5 kg per finished liter: 240,000 liters of gazpacho.",
+        "assumptions": "An ideal recipe chosen for the calculation. It doesn't describe any actual use of the tomatoes thrown in the battle.",
+        "confidence": "Event figure + model",
+        "sources": [
+          {
+            "title": "Europa Press, in Valencia Plaza · La Tomatina paints Buñol red again in its 77th edition",
+            "fact": "At the August 28, 2024, edition, more than 120,000 kg of tomatoes were thrown, paid for by the provincial government of Valencia."
+          }
+        ],
+        "reasoning": {
+          "heading": "A truck of tomatoes already suggests metric tons",
+          "steps": [
+            "La Tomatina isn't about a few crates from the market: there are several trucks. Guessing tens or hundreds of metric tons is a sensible way to start.",
+            "If you imagine 100 metric tons and half a kilo of tomatoes per finished liter of gazpacho, each kilo would give two liters. So about 100,000 kg would lead to 200,000 liters.",
+            "Reports on the 2024 edition put the tomatoes at 120,000 kg. With our ideal recipe of 0.5 kg per liter, you get 240,000 L. It's a comparison: the tomatoes used at the festival aren't reused for cooking."
+          ]
+        },
+        "calc": {
+          "intro": "Half a kilo of tomatoes makes one liter of gazpacho.",
+          "rows": [
+            {
+              "label": "Tomatoes thrown",
+              "value": "120,000 kg"
+            },
+            {
+              "label": "Tomatoes per liter",
+              "value": "÷ 0.5 kg"
+            }
+          ],
+          "result": "Liters of gazpacho"
+        },
+        "image": {
+          "alt": "Participants at La Tomatina in Buñol"
+        }
+      }
+    },
+    "daily-v1-0-0-ac507122": {
+      "es": {
+        "revision": 1,
+        "tag": "Geometría playera",
+        "title": "¿Cuántos folios A4 sumarían la superficie de arena de Las Canteras?",
+        "unit": "folios A4",
+        "math": "El Ayuntamiento mide 3.100 m de playa. Para estimar la arena la representamos como una franja de 50 m de ancho, una hipótesis que da 155.000 m². 155.000 m² ÷ 0,06237 m² ≈ 2.490.000 folios A4.",
+        "assumptions": "Los 50 m de ancho uniforme son un supuesto. La arena expuesta varía con el tramo y la marea. Una hoja A4 ocupa 0,210 × 0,297 m.",
+        "confidence": "Modelo aproximado",
+        "sources": [
+          {
+            "title": "Ayuntamiento de Las Palmas de Gran Canaria · Las Canteras",
+            "fact": "La playa cuenta con 3.100 metros lineales de arena."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "El Ayuntamiento mide 3.100 m de playa. Para estimar la arena la representamos como una franja de 50 m de ancho, una hipótesis que da 155.000 m².",
+            "Una hoja A4 ocupa 0,210 × 0,297 m. Dividimos el área grande entre la de una sola pieza. El resultado compara superficies, sin simular huecos ni recortes.",
+            "155.000 m² ÷ 0,06237 m² da unas 2.490.000 unidades. Si cada pieza representara el doble de superficie, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "El Ayuntamiento mide 3.100 m de playa. Para estimar la arena la representamos como una franja de 50 m de ancho, una hipótesis que da 155.000 m².",
+          "rows": [
+            {
+              "label": "Longitud de la playa",
+              "value": "3.100 m"
+            },
+            {
+              "label": "Anchura de la franja",
+              "value": "× 50 m"
+            },
+            {
+              "label": "Área estimada",
+              "value": "= 155.000 m²"
+            },
+            {
+              "label": "Folios A4",
+              "value": "÷ 0,06237 m²"
+            }
+          ],
+          "result": "Folios A4"
+        },
+        "image": {
+          "alt": "Panorámica de Las Canteras: arena, bañistas y edificios para estimar la escala de la playa"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Beach geometry",
+        "title": "How many A4 sheets would add up to the area of the sand on Las Canteras beach in Gran Canaria?",
+        "unit": "A4 sheets",
+        "math": "City records give 3,100 m of beach. To estimate the sand, we treat it as a strip 50 m wide, an assumption that gives 155,000 m². 155,000 m² ÷ 0.06237 m² ≈ 2,490,000 A4 sheets.",
+        "assumptions": "The uniform 50 m width is an assumption. The exposed sand varies by section and tide. An A4 sheet takes up 0.210 × 0.297 m.",
+        "confidence": "Rough model",
+        "sources": [
+          {
+            "title": "Las Palmas de Gran Canaria City Council · Las Canteras",
+            "fact": "The beach has 3,100 linear meters of sand."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "City records give 3,100 m of beach. To estimate the sand, we treat it as a strip 50 m wide, an assumption that gives 155,000 m².",
+            "An A4 sheet takes up 0.210 × 0.297 m. We divide the large area by the area of a single piece. The result compares areas, without accounting for gaps or cuts.",
+            "155,000 m² ÷ 0.06237 m² gives about 2,490,000 units. If each piece had twice the area, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "City records give 3,100 m of beach. To estimate the sand, we treat it as a strip 50 m wide, an assumption that gives 155,000 m².",
+          "rows": [
+            {
+              "label": "Length of the beach",
+              "value": "3,100 m"
+            },
+            {
+              "label": "Width of the strip",
+              "value": "× 50 m"
+            },
+            {
+              "label": "Estimated area",
+              "value": "= 155,000 m²"
+            },
+            {
+              "label": "A4 sheets",
+              "value": "÷ 0.06237 m²"
+            }
+          ],
+          "result": "A4 sheets"
+        },
+        "image": {
+          "alt": "Panoramic view of Las Canteras: sand, beachgoers, and buildings to help judge the scale of the beach"
+        }
+      }
+    },
+    "daily-v1-1-0-0e92f1de": {
+      "es": {
+        "revision": 1,
+        "tag": "Charcutería orbital",
+        "title": "¿Cuántas maletas de avión pesarían lo mismo que la Estación Espacial Internacional?",
+        "unit": "maletas de avión",
+        "math": "La NASA da 419.725 kg para la estación. La cifra real varía según las naves que tenga acopladas. 419.725 kg ÷ 23 kg ≈ 18.200 maletas de avión.",
+        "assumptions": "Maleta de referencia de 23 kg.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "NASA · Space Station Facts and Figures",
+            "fact": "Masa: 419.725 kg."
+          },
+          {
+            "title": "NASA · International Space Station",
+            "fact": "Las cifras reales varían según llegan y se van las naves de carga."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "La NASA da 419.725 kg para la estación. La cifra real varía según las naves que tenga acopladas.",
+            "Maleta de referencia de 23 kg. Ponemos ambas masas en kilogramos. Al dividir, vemos cuántas piezas del peso elegido equilibrarían la balanza.",
+            "419.725 kg ÷ 23 kg da unas 18.200 unidades. Si cada pieza representara el doble de masa, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "La NASA da 419.725 kg para la estación. La cifra real varía según las naves que tenga acopladas.",
+          "rows": [
+            {
+              "label": "La masa de la Estación Espacial Internacional",
+              "value": "419.725 kg"
+            },
+            {
+              "label": "Maletas de avión",
+              "value": "÷ 23 kg"
+            }
+          ],
+          "result": "Maletas de avión"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: International Space Station"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Orbital deli",
+        "title": "How many checked suitcases would weigh as much as the International Space Station?",
+        "unit": "checked suitcases",
+        "math": "NASA gives 419,725 kg for the station. The actual figure varies with the spacecraft docked to it. 419,725 kg ÷ 23 kg ≈ 18,200 checked suitcases.",
+        "assumptions": "A reference suitcase of 23 kg.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "NASA · Space Station Facts and Figures",
+            "fact": "Mass: 419,725 kg."
+          },
+          {
+            "title": "NASA · International Space Station",
+            "fact": "Actual figures vary as cargo spacecraft come and go."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "NASA gives 419,725 kg for the station. The actual figure varies with the spacecraft docked to it.",
+            "A reference suitcase of 23 kg. We put both masses in kilograms. Dividing tells us how many pieces of the chosen weight would balance the scale.",
+            "419,725 kg ÷ 23 kg gives about 18,200 units. If each piece had twice the mass, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "NASA gives 419,725 kg for the station. The actual figure varies with the spacecraft docked to it.",
+          "rows": [
+            {
+              "label": "The mass of the International Space Station",
+              "value": "419,725 kg"
+            },
+            {
+              "label": "Checked suitcases",
+              "value": "÷ 23 kg"
+            }
+          ],
+          "result": "Checked suitcases"
+        },
+        "image": {
+          "alt": "Reference photo: International Space Station"
+        }
+      }
+    },
+    "daily-v1-2-0-59770ab5": {
+      "es": {
+        "revision": 1,
+        "tag": "Arte y papelería",
+        "title": "¿Cuántos folios A4 sumarían la superficie del Guernica?",
+        "unit": "folios A4",
+        "math": "El Museo Reina Sofía publica las medidas del lienzo. Multiplicamos 3,493 m por 7,766 m para obtener su superficie de unos 27,13 m². 27,126638 m² ÷ 0,06237 m² ≈ 435 folios A4.",
+        "assumptions": "Una hoja A4 ocupa 0,210 × 0,297 m.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "Museo Reina Sofía · ficha de Guernica",
+            "fact": "Dimensiones del lienzo: 349,3 × 776,6 cm."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "El Museo Reina Sofía publica las medidas del lienzo. Multiplicamos 3,493 m por 7,766 m para obtener su superficie de unos 27,13 m².",
+            "Una hoja A4 ocupa 0,210 × 0,297 m. Dividimos el área grande entre la de una sola pieza. El resultado compara superficies, sin simular huecos ni recortes.",
+            "27,126638 m² ÷ 0,06237 m² da unas 435 unidades. Si cada pieza representara el doble de superficie, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "El Museo Reina Sofía publica las medidas del lienzo. Multiplicamos 3,493 m por 7,766 m para obtener su superficie de unos 27,13 m².",
+          "rows": [
+            {
+              "label": "Altura del lienzo",
+              "value": "3,493 m"
+            },
+            {
+              "label": "Anchura del lienzo",
+              "value": "× 7,766 m"
+            },
+            {
+              "label": "Folios A4",
+              "value": "÷ 0,06237 m²"
+            }
+          ],
+          "result": "Folios A4"
+        },
+        "image": {
+          "alt": "Notas adhesivas de colores junto a bolígrafos y rotuladores que permiten intuir su tamaño"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Art and stationery",
+        "title": "How many A4 sheets would add up to the area of Picasso's Guernica?",
+        "unit": "A4 sheets",
+        "math": "The Museo Reina Sofía publishes the dimensions of the canvas. We multiply 3.493 m by 7.766 m to get its area of about 27.13 m². 27.126638 m² ÷ 0.06237 m² ≈ 435 A4 sheets.",
+        "assumptions": "An A4 sheet takes up 0.210 × 0.297 m.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "Museo Reina Sofía · Guernica catalog entry",
+            "fact": "Dimensions of the canvas: 349.3 × 776.6 cm."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "The Museo Reina Sofía publishes the dimensions of the canvas. We multiply 3.493 m by 7.766 m to get its area of about 27.13 m².",
+            "An A4 sheet takes up 0.210 × 0.297 m. We divide the large area by the area of a single piece. The result compares areas, without accounting for gaps or cuts.",
+            "27.126638 m² ÷ 0.06237 m² gives about 435 units. If each piece had twice the area, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "The Museo Reina Sofía publishes the dimensions of the canvas. We multiply 3.493 m by 7.766 m to get its area of about 27.13 m².",
+          "rows": [
+            {
+              "label": "Height of the canvas",
+              "value": "3.493 m"
+            },
+            {
+              "label": "Width of the canvas",
+              "value": "× 7.766 m"
+            },
+            {
+              "label": "A4 sheets",
+              "value": "÷ 0.06237 m²"
+            }
+          ],
+          "result": "A4 sheets"
+        },
+        "image": {
+          "alt": "Colorful sticky notes next to pens and markers that give a sense of their size"
+        }
+      }
+    },
+    "daily-v1-4-0-68ec85f5": {
+      "es": {
+        "revision": 1,
+        "tag": "Alta cocina canaria",
+        "title": "¿Cuántos tapones de corcho en fila alcanzarían la altitud del Teide desde el nivel del mar?",
+        "unit": "tapones de corcho",
+        "math": "El Centro Nacional de Información Geográfica sitúa la cima a 3.715 m sobre el nivel del mar. Comparamos ese desnivel con una fila vertical. 3.715 m ÷ 0,045 m ≈ 82.600 tapones de corcho.",
+        "assumptions": "Tapones ideales de 4,5 cm colocados por su longitud.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "CNIG / IGN · Parque Nacional del Teide",
+            "fact": "Altitud del pico: 3.715 metros."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "El Centro Nacional de Información Geográfica sitúa la cima a 3.715 m sobre el nivel del mar. Comparamos ese desnivel con una fila vertical.",
+            "Tapones ideales de 4,5 cm colocados por su longitud. Ponemos ambas longitudes en metros y alineamos las piezas sin huecos. El cociente cuenta las piezas que cubrirían esa distancia.",
+            "3.715 m ÷ 0,045 m da unas 82.600 unidades. Si cada pieza representara el doble de longitud, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "El Centro Nacional de Información Geográfica sitúa la cima a 3.715 m sobre el nivel del mar. Comparamos ese desnivel con una fila vertical.",
+          "rows": [
+            {
+              "label": "La altitud del Teide desde el nivel del mar",
+              "value": "3.715 m"
+            },
+            {
+              "label": "Tapones de corcho",
+              "value": "÷ 0,045 m"
+            }
+          ],
+          "result": "Tapones de corcho"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: Teide"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Canary Islands haute cuisine",
+        "title": "How many corks in a row would match the elevation of Mount Teide above sea level?",
+        "unit": "corks",
+        "math": "CNIG, Spain's national center for geographic information, puts the summit at 3,715 m above sea level. We compare that height with a vertical line. 3,715 m ÷ 0.045 m ≈ 82,600 corks.",
+        "assumptions": "Ideal 4.5 cm corks, laid lengthwise.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "CNIG / IGN · Teide National Park",
+            "fact": "Elevation of the peak: 3,715 meters."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "CNIG, Spain's national center for geographic information, puts the summit at 3,715 m above sea level. We compare that height with a vertical line.",
+            "Ideal 4.5 cm corks, laid lengthwise. We put both lengths in meters and line up the pieces with no gaps. The quotient counts the pieces that would cover that distance.",
+            "3,715 m ÷ 0.045 m gives about 82,600 units. If each piece had twice the length, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "CNIG, Spain's national center for geographic information, puts the summit at 3,715 m above sea level. We compare that height with a vertical line.",
+          "rows": [
+            {
+              "label": "The elevation of Mount Teide above sea level",
+              "value": "3,715 m"
+            },
+            {
+              "label": "Corks",
+              "value": "÷ 0.045 m"
+            }
+          ],
+          "result": "Corks"
+        },
+        "image": {
+          "alt": "Reference photo: Teide"
+        }
+      }
+    },
+    "daily-v1-5-0-50caa9df": {
+      "es": {
+        "revision": 1,
+        "tag": "El césped, con extra de queso",
+        "title": "¿Cuántos folios A4 sumarían la superficie del césped del Bernabéu?",
+        "unit": "folios A4",
+        "math": "LALIGA da 105 × 68 m para el terreno de juego. Son 7.140 m², sin contar el césped de fuera de las líneas. 7.140 m² ÷ 0,06237 m² ≈ 114.000 folios A4.",
+        "assumptions": "Una hoja A4 ocupa 0,210 × 0,297 m.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "LALIGA · historia del Santiago Bernabéu",
+            "fact": "Dimensiones del campo: 105 × 68 metros."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "LALIGA da 105 × 68 m para el terreno de juego. Son 7.140 m², sin contar el césped de fuera de las líneas.",
+            "Una hoja A4 ocupa 0,210 × 0,297 m. Dividimos el área grande entre la de una sola pieza. El resultado compara superficies, sin simular huecos ni recortes.",
+            "7.140 m² ÷ 0,06237 m² da unas 114.000 unidades. Si cada pieza representara el doble de superficie, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "LALIGA da 105 × 68 m para el terreno de juego. Son 7.140 m², sin contar el césped de fuera de las líneas.",
+          "rows": [
+            {
+              "label": "Largo del campo",
+              "value": "105 m"
+            },
+            {
+              "label": "Ancho del campo",
+              "value": "× 68 m"
+            },
+            {
+              "label": "Folios A4",
+              "value": "÷ 0,06237 m²"
+            }
+          ],
+          "result": "Folios A4"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: Santiago Bernabéu Stadium"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "The field, with extra cheese",
+        "title": "How many A4 sheets would add up to the area of the grass at Real Madrid's Bernabéu stadium?",
+        "unit": "A4 sheets",
+        "math": "LALIGA gives 105 × 68 m for the playing field. That's 7,140 m², not counting the grass outside the lines. 7,140 m² ÷ 0.06237 m² ≈ 114,000 A4 sheets.",
+        "assumptions": "An A4 sheet takes up 0.210 × 0.297 m.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "LALIGA · History of the Santiago Bernabéu",
+            "fact": "Field dimensions: 105 × 68 meters."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "LALIGA gives 105 × 68 m for the playing field. That's 7,140 m², not counting the grass outside the lines.",
+            "An A4 sheet takes up 0.210 × 0.297 m. We divide the large area by the area of a single piece. The result compares areas, without accounting for gaps or cuts.",
+            "7,140 m² ÷ 0.06237 m² gives about 114,000 units. If each piece had twice the area, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "LALIGA gives 105 × 68 m for the playing field. That's 7,140 m², not counting the grass outside the lines.",
+          "rows": [
+            {
+              "label": "Length of the field",
+              "value": "105 m"
+            },
+            {
+              "label": "Width of the field",
+              "value": "× 68 m"
+            },
+            {
+              "label": "A4 sheets",
+              "value": "÷ 0.06237 m²"
+            }
+          ],
+          "result": "A4 sheets"
+        },
+        "image": {
+          "alt": "Reference photo: Santiago Bernabéu Stadium"
+        }
+      }
+    },
+    "daily-v1-7-0-e09c7f2d": {
+      "es": {
+        "revision": 1,
+        "tag": "París en material de oficina",
+        "title": "¿Cuántas maletas de avión pesarían lo mismo que la estructura metálica de la torre Eiffel?",
+        "unit": "maletas de avión",
+        "math": "La ficha de la torre separa las 7.300 toneladas de estructura metálica de las 10.100 toneladas del conjunto. Usamos solo la estructura. 7.300.000 kg ÷ 23 kg ≈ 317.000 maletas de avión.",
+        "assumptions": "Maleta de referencia de 23 kg.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "Tour Eiffel · La torre en cifras",
+            "fact": "La estructura metálica pesa 7.300 toneladas. La torre completa pesa 10.100 toneladas."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "La ficha de la torre separa las 7.300 toneladas de estructura metálica de las 10.100 toneladas del conjunto. Usamos solo la estructura.",
+            "Maleta de referencia de 23 kg. Ponemos ambas masas en kilogramos. Al dividir, vemos cuántas piezas del peso elegido equilibrarían la balanza.",
+            "7.300.000 kg ÷ 23 kg da unas 317.000 unidades. Si cada pieza representara el doble de masa, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "La ficha de la torre separa las 7.300 toneladas de estructura metálica de las 10.100 toneladas del conjunto. Usamos solo la estructura.",
+          "rows": [
+            {
+              "label": "Masa de la estructura",
+              "value": "7.300 t"
+            },
+            {
+              "label": "Kilogramos por tonelada",
+              "value": "× 1.000 kg/t"
+            },
+            {
+              "label": "Maletas de avión",
+              "value": "÷ 23 kg"
+            }
+          ],
+          "result": "Maletas de avión"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: Eiffel Tower"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Paris in office supplies",
+        "title": "How many checked suitcases would weigh as much as the metal structure of the Eiffel Tower?",
+        "unit": "checked suitcases",
+        "math": "The tower's fact sheet separates the 7,300 metric tons of metal structure from the 10,100 metric tons of the whole. We use only the structure. 7,300,000 kg ÷ 23 kg ≈ 317,000 checked suitcases.",
+        "assumptions": "A reference suitcase of 23 kg.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "Tour Eiffel · The tower in figures",
+            "fact": "The metal structure weighs 7,300 metric tons. The complete tower weighs 10,100 metric tons."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "The tower's fact sheet separates the 7,300 metric tons of metal structure from the 10,100 metric tons of the whole. We use only the structure.",
+            "A reference suitcase of 23 kg. We put both masses in kilograms. Dividing tells us how many pieces of the chosen weight would balance the scale.",
+            "7,300,000 kg ÷ 23 kg gives about 317,000 units. If each piece had twice the mass, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "The tower's fact sheet separates the 7,300 metric tons of metal structure from the 10,100 metric tons of the whole. We use only the structure.",
+          "rows": [
+            {
+              "label": "Mass of the structure",
+              "value": "7,300 t"
+            },
+            {
+              "label": "Kilograms per metric ton",
+              "value": "× 1,000 kg/t"
+            },
+            {
+              "label": "Checked suitcases",
+              "value": "÷ 23 kg"
+            }
+          ],
+          "result": "Checked suitcases"
+        },
+        "image": {
+          "alt": "Reference photo: Eiffel Tower"
+        }
+      }
+    },
+    "daily-v1-13-0-952c4c60": {
+      "es": {
+        "revision": 1,
+        "tag": "La piscina de la última ronda",
+        "title": "¿Cuántas botellas de agua podrías llenar con la cerveza fabricada en España en 2024?",
+        "unit": "botellas de agua",
+        "math": "El Ministerio de Agricultura y Cerveceros de España registran 41,29 millones de hectolitros de producción en 2024. Un hectolitro son 100 litros. 4.129.000.000 L ÷ 1,5 L ≈ 2.750.000.000 botellas de agua.",
+        "assumptions": "Botellas de referencia de 1,5 litros.",
+        "confidence": "Datos sectoriales + modelo",
+        "sources": [
+          {
+            "title": "Cerveceros de España · informe socioeconómico 2024",
+            "fact": "Producción de referencia en 2024: 41,29 millones de hectolitros."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "El Ministerio de Agricultura y Cerveceros de España registran 41,29 millones de hectolitros de producción en 2024. Un hectolitro son 100 litros.",
+            "Botellas de referencia de 1,5 litros. Ponemos ambos volúmenes en litros. Dividimos la capacidad grande entre lo que cabe en un recipiente lleno.",
+            "4.129.000.000 L ÷ 1,5 L da unas 2.750.000.000 unidades. Si cada pieza representara el doble de volumen, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "El Ministerio de Agricultura y Cerveceros de España registran 41,29 millones de hectolitros de producción en 2024. Un hectolitro son 100 litros.",
+          "rows": [
+            {
+              "label": "Producción en España en 2024",
+              "value": "41.290.000 hL"
+            },
+            {
+              "label": "Litros por hectolitro",
+              "value": "× 100 L/hL"
+            },
+            {
+              "label": "Botellas de agua",
+              "value": "÷ 1,5 L"
+            }
+          ],
+          "result": "Botellas de agua"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: Beer"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "The last-round pool",
+        "title": "How many water bottles could you fill with the beer made in Spain in 2024?",
+        "unit": "water bottles",
+        "math": "Spain's Ministry of Agriculture and the brewers' association Cerveceros de España record 41.29 million hectoliters of production in 2024. One hectoliter is 100 liters. 4,129,000,000 L ÷ 1.5 L ≈ 2,750,000,000 water bottles.",
+        "assumptions": "Reference bottles of 1.5 liters.",
+        "confidence": "Industry figures + model",
+        "sources": [
+          {
+            "title": "Cerveceros de España · 2024 socioeconomic report",
+            "fact": "Reference production in 2024: 41.29 million hectoliters."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "Spain's Ministry of Agriculture and the brewers' association Cerveceros de España record 41.29 million hectoliters of production in 2024. One hectoliter is 100 liters.",
+            "Reference bottles of 1.5 liters. We put both volumes in liters. We divide the large capacity by what fits in one full container.",
+            "4,129,000,000 L ÷ 1.5 L gives about 2,750,000,000 units. If each piece had twice the volume, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "Spain's Ministry of Agriculture and the brewers' association Cerveceros de España record 41.29 million hectoliters of production in 2024. One hectoliter is 100 liters.",
+          "rows": [
+            {
+              "label": "Production in Spain in 2024",
+              "value": "41,290,000 hL"
+            },
+            {
+              "label": "Liters per hectoliter",
+              "value": "× 100 L/hL"
+            },
+            {
+              "label": "Water bottles",
+              "value": "÷ 1.5 L"
+            }
+          ],
+          "result": "Water bottles"
+        },
+        "image": {
+          "alt": "Reference photo: Beer"
+        }
+      }
+    },
+    "daily-v1-20-0-d3f7a32a": {
+      "es": {
+        "revision": 1,
+        "tag": "Café con cloro, sin cloro",
+        "title": "¿Cuántas botellas de agua podrías llenar con el volumen de la piscina del Mundial de Singapur 2025?",
+        "unit": "botellas de agua",
+        "math": "World Aquatics da 50 × 26 × 3 m para la piscina de competición. El rectángulo de esas dimensiones contiene 3.900 m³, es decir, 3,9 millones de litros. 3.900.000 L ÷ 1,5 L ≈ 2.600.000 botellas de agua.",
+        "assumptions": "Botellas de referencia de 1,5 litros.",
+        "confidence": "Dimensiones oficiales + modelo",
+        "sources": [
+          {
+            "title": "World Aquatics · piscina de Singapur 2025",
+            "fact": "La piscina de competición mide 50 × 26 × 3 metros."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "World Aquatics da 50 × 26 × 3 m para la piscina de competición. El rectángulo de esas dimensiones contiene 3.900 m³, es decir, 3,9 millones de litros.",
+            "Botellas de referencia de 1,5 litros. Ponemos ambos volúmenes en litros. Dividimos la capacidad grande entre lo que cabe en un recipiente lleno.",
+            "3.900.000 L ÷ 1,5 L da unas 2.600.000 unidades. Si cada pieza representara el doble de volumen, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "World Aquatics da 50 × 26 × 3 m para la piscina de competición. El rectángulo de esas dimensiones contiene 3.900 m³, es decir, 3,9 millones de litros.",
+          "rows": [
+            {
+              "label": "Largo, ancho y fondo",
+              "value": "50 m × 26 m × 3 m"
+            },
+            {
+              "label": "Litros por metro cúbico",
+              "value": "× 1.000 L/m³"
+            },
+            {
+              "label": "Botellas de agua",
+              "value": "÷ 1,5 L"
+            }
+          ],
+          "result": "Botellas de agua"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: Espresso"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Pool coffee, hold the chlorine",
+        "title": "How many water bottles could you fill with the water in the pool from the Singapore 2025 World Championships?",
+        "unit": "water bottles",
+        "math": "World Aquatics gives 50 × 26 × 3 m for the competition pool. A box of those dimensions holds 3,900 m³, or 3.9 million liters. 3,900,000 L ÷ 1.5 L ≈ 2,600,000 water bottles.",
+        "assumptions": "Reference bottles of 1.5 liters.",
+        "confidence": "Official dimensions + model",
+        "sources": [
+          {
+            "title": "World Aquatics · Singapore 2025 pool",
+            "fact": "The competition pool measures 50 × 26 × 3 meters."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "World Aquatics gives 50 × 26 × 3 m for the competition pool. A box of those dimensions holds 3,900 m³, or 3.9 million liters.",
+            "Reference bottles of 1.5 liters. We put both volumes in liters. We divide the large capacity by what fits in one full container.",
+            "3,900,000 L ÷ 1.5 L gives about 2,600,000 units. If each piece had twice the volume, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "World Aquatics gives 50 × 26 × 3 m for the competition pool. A box of those dimensions holds 3,900 m³, or 3.9 million liters.",
+          "rows": [
+            {
+              "label": "Length, width, and depth",
+              "value": "50 m × 26 m × 3 m"
+            },
+            {
+              "label": "Liters per cubic meter",
+              "value": "× 1,000 L/m³"
+            },
+            {
+              "label": "Water bottles",
+              "value": "÷ 1.5 L"
+            }
+          ],
+          "result": "Water bottles"
+        },
+        "image": {
+          "alt": "Reference photo: Espresso"
+        }
+      }
+    },
+    "daily-v1-0-1-035a2710": {
+      "es": {
+        "revision": 1,
+        "tag": "Geometría playera",
+        "title": "¿Cuántas tarjetas bancarias sumarían la superficie de arena de Las Canteras?",
+        "unit": "tarjetas bancarias",
+        "math": "El Ayuntamiento mide 3.100 m de playa. Para estimar la arena la representamos como una franja de 50 m de ancho, una hipótesis que da 155.000 m². 155.000 m² ÷ 0,004620688 m² ≈ 33.500.000 tarjetas bancarias.",
+        "assumptions": "Los 50 m de ancho uniforme son un supuesto. La arena expuesta varía con el tramo y la marea. Tarjeta de referencia de 85,60 × 53,98 mm.",
+        "confidence": "Modelo aproximado",
+        "sources": [
+          {
+            "title": "Ayuntamiento de Las Palmas de Gran Canaria · Las Canteras",
+            "fact": "La playa cuenta con 3.100 metros lineales de arena."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "El Ayuntamiento mide 3.100 m de playa. Para estimar la arena la representamos como una franja de 50 m de ancho, una hipótesis que da 155.000 m².",
+            "Tarjeta de referencia de 85,60 × 53,98 mm. Dividimos el área grande entre la de una sola pieza. El resultado compara superficies, sin simular huecos ni recortes.",
+            "155.000 m² ÷ 0,004620688 m² da unas 33.500.000 unidades. Si cada pieza representara el doble de superficie, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "El Ayuntamiento mide 3.100 m de playa. Para estimar la arena la representamos como una franja de 50 m de ancho, una hipótesis que da 155.000 m².",
+          "rows": [
+            {
+              "label": "Longitud de la playa",
+              "value": "3.100 m"
+            },
+            {
+              "label": "Anchura de la franja",
+              "value": "× 50 m"
+            },
+            {
+              "label": "Área estimada",
+              "value": "= 155.000 m²"
+            },
+            {
+              "label": "Tarjetas bancarias",
+              "value": "÷ 0,004620688 m²"
+            }
+          ],
+          "result": "Tarjetas bancarias"
+        },
+        "image": {
+          "alt": "Panorámica de Las Canteras: arena, bañistas y edificios para estimar la escala de la playa"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Beach geometry",
+        "title": "How many bank cards would add up to the area of the sand on Las Canteras beach in Gran Canaria?",
+        "unit": "bank cards",
+        "math": "City records give 3,100 m of beach. To estimate the sand, we treat it as a strip 50 m wide, an assumption that gives 155,000 m². 155,000 m² ÷ 0.004620688 m² ≈ 33,500,000 bank cards.",
+        "assumptions": "The uniform 50 m width is an assumption. The exposed sand varies by section and tide. A reference card of 85.60 × 53.98 mm.",
+        "confidence": "Rough model",
+        "sources": [
+          {
+            "title": "Las Palmas de Gran Canaria City Council · Las Canteras",
+            "fact": "The beach has 3,100 linear meters of sand."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "City records give 3,100 m of beach. To estimate the sand, we treat it as a strip 50 m wide, an assumption that gives 155,000 m².",
+            "A reference card of 85.60 × 53.98 mm. We divide the large area by the area of a single piece. The result compares areas, without accounting for gaps or cuts.",
+            "155,000 m² ÷ 0.004620688 m² gives about 33,500,000 units. If each piece had twice the area, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "City records give 3,100 m of beach. To estimate the sand, we treat it as a strip 50 m wide, an assumption that gives 155,000 m².",
+          "rows": [
+            {
+              "label": "Length of the beach",
+              "value": "3,100 m"
+            },
+            {
+              "label": "Width of the strip",
+              "value": "× 50 m"
+            },
+            {
+              "label": "Estimated area",
+              "value": "= 155,000 m²"
+            },
+            {
+              "label": "Bank cards",
+              "value": "÷ 0.004620688 m²"
+            }
+          ],
+          "result": "Bank cards"
+        },
+        "image": {
+          "alt": "Panoramic view of Las Canteras: sand, beachgoers, and buildings to help judge the scale of the beach"
+        }
+      }
+    },
+    "daily-v1-9-1-a459fb44": {
+      "es": {
+        "revision": 1,
+        "tag": "La tapa más larga",
+        "title": "¿Cuántos bocadillos en fila alcanzarían la distancia media entre los centros de la Tierra y la Luna?",
+        "unit": "bocadillos",
+        "math": "El JPL de la NASA usa 384.400 km como distancia lunar de referencia. La separación real entre los centros cambia durante la órbita. 384.400.000 m ÷ 0,25 m ≈ 1.540.000.000 bocadillos.",
+        "assumptions": "Bocadillos ideales de 25 cm, punta con punta.",
+        "confidence": "Dato astronómico + modelo",
+        "sources": [
+          {
+            "title": "NASA JPL · definición de distancia lunar",
+            "fact": "Una distancia lunar de referencia equivale a 384.400 km."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "El JPL de la NASA usa 384.400 km como distancia lunar de referencia. La separación real entre los centros cambia durante la órbita.",
+            "Bocadillos ideales de 25 cm, punta con punta. Ponemos ambas longitudes en metros y alineamos las piezas sin huecos. El cociente cuenta las piezas que cubrirían esa distancia.",
+            "384.400.000 m ÷ 0,25 m da unas 1.540.000.000 unidades. Si cada pieza representara el doble de longitud, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "El JPL de la NASA usa 384.400 km como distancia lunar de referencia. La separación real entre los centros cambia durante la órbita.",
+          "rows": [
+            {
+              "label": "Distancia lunar de referencia",
+              "value": "384.400 km"
+            },
+            {
+              "label": "Metros por kilómetro",
+              "value": "× 1.000 m/km"
+            },
+            {
+              "label": "Bocadillos",
+              "value": "÷ 0,25 m"
+            }
+          ],
+          "result": "Bocadillos"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: Croquette"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "The longest tapa",
+        "title": "How many baguette sandwiches in a row would cover the average distance between the centers of Earth and the Moon?",
+        "unit": "baguette sandwiches",
+        "math": "NASA's JPL uses 384,400 km as the reference lunar distance. The actual distance between the centers changes along the orbit. 384,400,000 m ÷ 0.25 m ≈ 1,540,000,000 baguette sandwiches.",
+        "assumptions": "Ideal 25 cm sandwiches, end to end.",
+        "confidence": "Astronomical figure + model",
+        "sources": [
+          {
+            "title": "NASA JPL · definition of lunar distance",
+            "fact": "One reference lunar distance equals 384,400 km."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "NASA's JPL uses 384,400 km as the reference lunar distance. The actual distance between the centers changes along the orbit.",
+            "Ideal 25 cm sandwiches, end to end. We put both lengths in meters and line up the pieces with no gaps. The quotient counts the pieces that would cover that distance.",
+            "384,400,000 m ÷ 0.25 m gives about 1,540,000,000 units. If each piece had twice the length, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "NASA's JPL uses 384,400 km as the reference lunar distance. The actual distance between the centers changes along the orbit.",
+          "rows": [
+            {
+              "label": "Reference lunar distance",
+              "value": "384,400 km"
+            },
+            {
+              "label": "Meters per kilometer",
+              "value": "× 1,000 m/km"
+            },
+            {
+              "label": "Baguette sandwiches",
+              "value": "÷ 0.25 m"
+            }
+          ],
+          "result": "Baguette sandwiches"
+        },
+        "image": {
+          "alt": "Reference photo: Croquette"
+        }
+      }
+    },
+    "daily-v1-0-3-6ef37699": {
+      "es": {
+        "revision": 1,
+        "tag": "Geometría playera",
+        "title": "¿Cuántas esterillas de yoga sumarían la superficie de arena de Las Canteras?",
+        "unit": "esterillas de yoga",
+        "math": "El Ayuntamiento mide 3.100 m de playa. Para estimar la arena la representamos como una franja de 50 m de ancho, una hipótesis que da 155.000 m². 155.000 m² ÷ 1,08 m² ≈ 144.000 esterillas de yoga.",
+        "assumptions": "Los 50 m de ancho uniforme son un supuesto. La arena expuesta varía con el tramo y la marea. Esterilla de referencia de 180 × 60 cm.",
+        "confidence": "Modelo aproximado",
+        "sources": [
+          {
+            "title": "Ayuntamiento de Las Palmas de Gran Canaria · Las Canteras",
+            "fact": "La playa cuenta con 3.100 metros lineales de arena."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "El Ayuntamiento mide 3.100 m de playa. Para estimar la arena la representamos como una franja de 50 m de ancho, una hipótesis que da 155.000 m².",
+            "Esterilla de referencia de 180 × 60 cm. Dividimos el área grande entre la de una sola pieza. El resultado compara superficies, sin simular huecos ni recortes.",
+            "155.000 m² ÷ 1,08 m² da unas 144.000 unidades. Si cada pieza representara el doble de superficie, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "El Ayuntamiento mide 3.100 m de playa. Para estimar la arena la representamos como una franja de 50 m de ancho, una hipótesis que da 155.000 m².",
+          "rows": [
+            {
+              "label": "Longitud de la playa",
+              "value": "3.100 m"
+            },
+            {
+              "label": "Anchura de la franja",
+              "value": "× 50 m"
+            },
+            {
+              "label": "Área estimada",
+              "value": "= 155.000 m²"
+            },
+            {
+              "label": "Esterillas de yoga",
+              "value": "÷ 1,08 m²"
+            }
+          ],
+          "result": "Esterillas de yoga"
+        },
+        "image": {
+          "alt": "Panorámica de Las Canteras: arena, bañistas y edificios para estimar la escala de la playa"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Beach geometry",
+        "title": "How many yoga mats would add up to the area of the sand on Las Canteras beach in Gran Canaria?",
+        "unit": "yoga mats",
+        "math": "City records give 3,100 m of beach. To estimate the sand, we treat it as a strip 50 m wide, an assumption that gives 155,000 m². 155,000 m² ÷ 1.08 m² ≈ 144,000 yoga mats.",
+        "assumptions": "The uniform 50 m width is an assumption. The exposed sand varies by section and tide. A reference mat of 180 × 60 cm.",
+        "confidence": "Rough model",
+        "sources": [
+          {
+            "title": "Las Palmas de Gran Canaria City Council · Las Canteras",
+            "fact": "The beach has 3,100 linear meters of sand."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "City records give 3,100 m of beach. To estimate the sand, we treat it as a strip 50 m wide, an assumption that gives 155,000 m².",
+            "A reference mat of 180 × 60 cm. We divide the large area by the area of a single piece. The result compares areas, without accounting for gaps or cuts.",
+            "155,000 m² ÷ 1.08 m² gives about 144,000 units. If each piece had twice the area, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "City records give 3,100 m of beach. To estimate the sand, we treat it as a strip 50 m wide, an assumption that gives 155,000 m².",
+          "rows": [
+            {
+              "label": "Length of the beach",
+              "value": "3,100 m"
+            },
+            {
+              "label": "Width of the strip",
+              "value": "× 50 m"
+            },
+            {
+              "label": "Estimated area",
+              "value": "= 155,000 m²"
+            },
+            {
+              "label": "Yoga mats",
+              "value": "÷ 1.08 m²"
+            }
+          ],
+          "result": "Yoga mats"
+        },
+        "image": {
+          "alt": "Panoramic view of Las Canteras: sand, beachgoers, and buildings to help judge the scale of the beach"
+        }
+      }
+    },
+    "daily-v1-1-3-7c323989": {
+      "es": {
+        "revision": 1,
+        "tag": "Charcutería orbital",
+        "title": "¿Cuántas bicicletas urbanas pesarían lo mismo que la Estación Espacial Internacional?",
+        "unit": "bicicletas urbanas",
+        "math": "La NASA da 419.725 kg para la estación. La cifra real varía según las naves que tenga acopladas. 419.725 kg ÷ 15 kg ≈ 28.000 bicicletas urbanas.",
+        "assumptions": "Bicicleta urbana ideal de 15 kg.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "NASA · Space Station Facts and Figures",
+            "fact": "Masa: 419.725 kg."
+          },
+          {
+            "title": "NASA · International Space Station",
+            "fact": "Las cifras reales varían según llegan y se van las naves de carga."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "La NASA da 419.725 kg para la estación. La cifra real varía según las naves que tenga acopladas.",
+            "Bicicleta urbana ideal de 15 kg. Ponemos ambas masas en kilogramos. Al dividir, vemos cuántas piezas del peso elegido equilibrarían la balanza.",
+            "419.725 kg ÷ 15 kg da unas 28.000 unidades. Si cada pieza representara el doble de masa, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "La NASA da 419.725 kg para la estación. La cifra real varía según las naves que tenga acopladas.",
+          "rows": [
+            {
+              "label": "La masa de la Estación Espacial Internacional",
+              "value": "419.725 kg"
+            },
+            {
+              "label": "Bicicletas urbanas",
+              "value": "÷ 15 kg"
+            }
+          ],
+          "result": "Bicicletas urbanas"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: International Space Station"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Orbital deli",
+        "title": "How many city bikes would weigh as much as the International Space Station?",
+        "unit": "city bikes",
+        "math": "NASA gives 419,725 kg for the station. The actual figure varies with the spacecraft docked to it. 419,725 kg ÷ 15 kg ≈ 28,000 city bikes.",
+        "assumptions": "An ideal 15 kg city bike.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "NASA · Space Station Facts and Figures",
+            "fact": "Mass: 419,725 kg."
+          },
+          {
+            "title": "NASA · International Space Station",
+            "fact": "Actual figures vary as cargo spacecraft come and go."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "NASA gives 419,725 kg for the station. The actual figure varies with the spacecraft docked to it.",
+            "An ideal 15 kg city bike. We put both masses in kilograms. Dividing tells us how many pieces of the chosen weight would balance the scale.",
+            "419,725 kg ÷ 15 kg gives about 28,000 units. If each piece had twice the mass, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "NASA gives 419,725 kg for the station. The actual figure varies with the spacecraft docked to it.",
+          "rows": [
+            {
+              "label": "The mass of the International Space Station",
+              "value": "419,725 kg"
+            },
+            {
+              "label": "City bikes",
+              "value": "÷ 15 kg"
+            }
+          ],
+          "result": "City bikes"
+        },
+        "image": {
+          "alt": "Reference photo: International Space Station"
+        }
+      }
+    },
+    "daily-v1-2-3-c01b5c69": {
+      "es": {
+        "revision": 1,
+        "tag": "Arte y papelería",
+        "title": "¿Cuántas esterillas de yoga sumarían la superficie del Guernica?",
+        "unit": "esterillas de yoga",
+        "math": "El Museo Reina Sofía publica las medidas del lienzo. Multiplicamos 3,493 m por 7,766 m para obtener su superficie de unos 27,13 m². 27,126638 m² ÷ 1,08 m² ≈ 25,1 esterillas de yoga.",
+        "assumptions": "Esterilla de referencia de 180 × 60 cm.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "Museo Reina Sofía · ficha de Guernica",
+            "fact": "Dimensiones del lienzo: 349,3 × 776,6 cm."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "El Museo Reina Sofía publica las medidas del lienzo. Multiplicamos 3,493 m por 7,766 m para obtener su superficie de unos 27,13 m².",
+            "Esterilla de referencia de 180 × 60 cm. Dividimos el área grande entre la de una sola pieza. El resultado compara superficies, sin simular huecos ni recortes.",
+            "27,126638 m² ÷ 1,08 m² da unas 25,1 unidades. Si cada pieza representara el doble de superficie, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "El Museo Reina Sofía publica las medidas del lienzo. Multiplicamos 3,493 m por 7,766 m para obtener su superficie de unos 27,13 m².",
+          "rows": [
+            {
+              "label": "Altura del lienzo",
+              "value": "3,493 m"
+            },
+            {
+              "label": "Anchura del lienzo",
+              "value": "× 7,766 m"
+            },
+            {
+              "label": "Esterillas de yoga",
+              "value": "÷ 1,08 m²"
+            }
+          ],
+          "result": "Esterillas de yoga"
+        },
+        "image": {
+          "alt": "Notas adhesivas de colores junto a bolígrafos y rotuladores que permiten intuir su tamaño"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Art and stationery",
+        "title": "How many yoga mats would add up to the area of Picasso's Guernica?",
+        "unit": "yoga mats",
+        "math": "The Museo Reina Sofía publishes the dimensions of the canvas. We multiply 3.493 m by 7.766 m to get its area of about 27.13 m². 27.126638 m² ÷ 1.08 m² ≈ 25.1 yoga mats.",
+        "assumptions": "A reference mat of 180 × 60 cm.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "Museo Reina Sofía · Guernica catalog entry",
+            "fact": "Dimensions of the canvas: 349.3 × 776.6 cm."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "The Museo Reina Sofía publishes the dimensions of the canvas. We multiply 3.493 m by 7.766 m to get its area of about 27.13 m².",
+            "A reference mat of 180 × 60 cm. We divide the large area by the area of a single piece. The result compares areas, without accounting for gaps or cuts.",
+            "27.126638 m² ÷ 1.08 m² gives about 25.1 units. If each piece had twice the area, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "The Museo Reina Sofía publishes the dimensions of the canvas. We multiply 3.493 m by 7.766 m to get its area of about 27.13 m².",
+          "rows": [
+            {
+              "label": "Height of the canvas",
+              "value": "3.493 m"
+            },
+            {
+              "label": "Width of the canvas",
+              "value": "× 7.766 m"
+            },
+            {
+              "label": "Yoga mats",
+              "value": "÷ 1.08 m²"
+            }
+          ],
+          "result": "Yoga mats"
+        },
+        "image": {
+          "alt": "Colorful sticky notes next to pens and markers that give a sense of their size"
+        }
+      }
+    },
+    "daily-v1-4-3-e4a68ad6": {
+      "es": {
+        "revision": 1,
+        "tag": "Alta cocina canaria",
+        "title": "¿Cuántas cajas de zapatos en fila alcanzarían la altitud del Teide desde el nivel del mar?",
+        "unit": "cajas de zapatos",
+        "math": "El Centro Nacional de Información Geográfica sitúa la cima a 3.715 m sobre el nivel del mar. Comparamos ese desnivel con una fila vertical. 3.715 m ÷ 0,12 m ≈ 31.000 cajas de zapatos.",
+        "assumptions": "Cajas de referencia de 12 cm de alto.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "CNIG / IGN · Parque Nacional del Teide",
+            "fact": "Altitud del pico: 3.715 metros."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "El Centro Nacional de Información Geográfica sitúa la cima a 3.715 m sobre el nivel del mar. Comparamos ese desnivel con una fila vertical.",
+            "Cajas de referencia de 12 cm de alto. Ponemos ambas longitudes en metros y alineamos las piezas sin huecos. El cociente cuenta las piezas que cubrirían esa distancia.",
+            "3.715 m ÷ 0,12 m da unas 31.000 unidades. Si cada pieza representara el doble de longitud, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "El Centro Nacional de Información Geográfica sitúa la cima a 3.715 m sobre el nivel del mar. Comparamos ese desnivel con una fila vertical.",
+          "rows": [
+            {
+              "label": "La altitud del Teide desde el nivel del mar",
+              "value": "3.715 m"
+            },
+            {
+              "label": "Cajas de zapatos",
+              "value": "÷ 0,12 m"
+            }
+          ],
+          "result": "Cajas de zapatos"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: Teide"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Canary Islands haute cuisine",
+        "title": "How many shoeboxes in a row would match the elevation of Mount Teide above sea level?",
+        "unit": "shoeboxes",
+        "math": "CNIG, Spain's national center for geographic information, puts the summit at 3,715 m above sea level. We compare that height with a vertical line. 3,715 m ÷ 0.12 m ≈ 31,000 shoeboxes.",
+        "assumptions": "Reference boxes 12 cm tall.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "CNIG / IGN · Teide National Park",
+            "fact": "Elevation of the peak: 3,715 meters."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "CNIG, Spain's national center for geographic information, puts the summit at 3,715 m above sea level. We compare that height with a vertical line.",
+            "Reference boxes 12 cm tall. We put both lengths in meters and line up the pieces with no gaps. The quotient counts the pieces that would cover that distance.",
+            "3,715 m ÷ 0.12 m gives about 31,000 units. If each piece had twice the length, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "CNIG, Spain's national center for geographic information, puts the summit at 3,715 m above sea level. We compare that height with a vertical line.",
+          "rows": [
+            {
+              "label": "The elevation of Mount Teide above sea level",
+              "value": "3,715 m"
+            },
+            {
+              "label": "Shoeboxes",
+              "value": "÷ 0.12 m"
+            }
+          ],
+          "result": "Shoeboxes"
+        },
+        "image": {
+          "alt": "Reference photo: Teide"
+        }
+      }
+    },
+    "daily-v1-5-3-d486364b": {
+      "es": {
+        "revision": 1,
+        "tag": "El césped, con extra de queso",
+        "title": "¿Cuántas esterillas de yoga sumarían la superficie del césped del Bernabéu?",
+        "unit": "esterillas de yoga",
+        "math": "LALIGA da 105 × 68 m para el terreno de juego. Son 7.140 m², sin contar el césped de fuera de las líneas. 7.140 m² ÷ 1,08 m² ≈ 6.610 esterillas de yoga.",
+        "assumptions": "Esterilla de referencia de 180 × 60 cm.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "LALIGA · historia del Santiago Bernabéu",
+            "fact": "Dimensiones del campo: 105 × 68 metros."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "LALIGA da 105 × 68 m para el terreno de juego. Son 7.140 m², sin contar el césped de fuera de las líneas.",
+            "Esterilla de referencia de 180 × 60 cm. Dividimos el área grande entre la de una sola pieza. El resultado compara superficies, sin simular huecos ni recortes.",
+            "7.140 m² ÷ 1,08 m² da unas 6.610 unidades. Si cada pieza representara el doble de superficie, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "LALIGA da 105 × 68 m para el terreno de juego. Son 7.140 m², sin contar el césped de fuera de las líneas.",
+          "rows": [
+            {
+              "label": "Largo del campo",
+              "value": "105 m"
+            },
+            {
+              "label": "Ancho del campo",
+              "value": "× 68 m"
+            },
+            {
+              "label": "Esterillas de yoga",
+              "value": "÷ 1,08 m²"
+            }
+          ],
+          "result": "Esterillas de yoga"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: Santiago Bernabéu Stadium"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "The field, with extra cheese",
+        "title": "How many yoga mats would add up to the area of the grass at Real Madrid's Bernabéu stadium?",
+        "unit": "yoga mats",
+        "math": "LALIGA gives 105 × 68 m for the playing field. That's 7,140 m², not counting the grass outside the lines. 7,140 m² ÷ 1.08 m² ≈ 6,610 yoga mats.",
+        "assumptions": "A reference mat of 180 × 60 cm.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "LALIGA · History of the Santiago Bernabéu",
+            "fact": "Field dimensions: 105 × 68 meters."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "LALIGA gives 105 × 68 m for the playing field. That's 7,140 m², not counting the grass outside the lines.",
+            "A reference mat of 180 × 60 cm. We divide the large area by the area of a single piece. The result compares areas, without accounting for gaps or cuts.",
+            "7,140 m² ÷ 1.08 m² gives about 6,610 units. If each piece had twice the area, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "LALIGA gives 105 × 68 m for the playing field. That's 7,140 m², not counting the grass outside the lines.",
+          "rows": [
+            {
+              "label": "Length of the field",
+              "value": "105 m"
+            },
+            {
+              "label": "Width of the field",
+              "value": "× 68 m"
+            },
+            {
+              "label": "Yoga mats",
+              "value": "÷ 1.08 m²"
+            }
+          ],
+          "result": "Yoga mats"
+        },
+        "image": {
+          "alt": "Reference photo: Santiago Bernabéu Stadium"
+        }
+      }
+    },
+    "daily-v1-7-3-b5d6251d": {
+      "es": {
+        "revision": 1,
+        "tag": "París en material de oficina",
+        "title": "¿Cuántas bicicletas urbanas pesarían lo mismo que la estructura metálica de la torre Eiffel?",
+        "unit": "bicicletas urbanas",
+        "math": "La ficha de la torre separa las 7.300 toneladas de estructura metálica de las 10.100 toneladas del conjunto. Usamos solo la estructura. 7.300.000 kg ÷ 15 kg ≈ 487.000 bicicletas urbanas.",
+        "assumptions": "Bicicleta urbana ideal de 15 kg.",
+        "confidence": "Dato documentado + modelo",
+        "sources": [
+          {
+            "title": "Tour Eiffel · La torre en cifras",
+            "fact": "La estructura metálica pesa 7.300 toneladas. La torre completa pesa 10.100 toneladas."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "La ficha de la torre separa las 7.300 toneladas de estructura metálica de las 10.100 toneladas del conjunto. Usamos solo la estructura.",
+            "Bicicleta urbana ideal de 15 kg. Ponemos ambas masas en kilogramos. Al dividir, vemos cuántas piezas del peso elegido equilibrarían la balanza.",
+            "7.300.000 kg ÷ 15 kg da unas 487.000 unidades. Si cada pieza representara el doble de masa, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "La ficha de la torre separa las 7.300 toneladas de estructura metálica de las 10.100 toneladas del conjunto. Usamos solo la estructura.",
+          "rows": [
+            {
+              "label": "Masa de la estructura",
+              "value": "7.300 t"
+            },
+            {
+              "label": "Kilogramos por tonelada",
+              "value": "× 1.000 kg/t"
+            },
+            {
+              "label": "Bicicletas urbanas",
+              "value": "÷ 15 kg"
+            }
+          ],
+          "result": "Bicicletas urbanas"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: Eiffel Tower"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Paris in office supplies",
+        "title": "How many city bikes would weigh as much as the metal structure of the Eiffel Tower?",
+        "unit": "city bikes",
+        "math": "The tower's fact sheet separates the 7,300 metric tons of metal structure from the 10,100 metric tons of the whole. We use only the structure. 7,300,000 kg ÷ 15 kg ≈ 487,000 city bikes.",
+        "assumptions": "An ideal 15 kg city bike.",
+        "confidence": "Documented figure + model",
+        "sources": [
+          {
+            "title": "Tour Eiffel · The tower in figures",
+            "fact": "The metal structure weighs 7,300 metric tons. The complete tower weighs 10,100 metric tons."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "The tower's fact sheet separates the 7,300 metric tons of metal structure from the 10,100 metric tons of the whole. We use only the structure.",
+            "An ideal 15 kg city bike. We put both masses in kilograms. Dividing tells us how many pieces of the chosen weight would balance the scale.",
+            "7,300,000 kg ÷ 15 kg gives about 487,000 units. If each piece had twice the mass, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "The tower's fact sheet separates the 7,300 metric tons of metal structure from the 10,100 metric tons of the whole. We use only the structure.",
+          "rows": [
+            {
+              "label": "Mass of the structure",
+              "value": "7,300 t"
+            },
+            {
+              "label": "Kilograms per metric ton",
+              "value": "× 1,000 kg/t"
+            },
+            {
+              "label": "City bikes",
+              "value": "÷ 15 kg"
+            }
+          ],
+          "result": "City bikes"
+        },
+        "image": {
+          "alt": "Reference photo: Eiffel Tower"
+        }
+      }
+    },
+    "daily-v1-8-3-ca49a575": {
+      "es": {
+        "revision": 1,
+        "tag": "Arquitectura de emergencia",
+        "title": "¿Cuántas cajas de zapatos en fila alcanzarían la altura de la torre principal de la Sagrada Família?",
+        "unit": "cajas de zapatos",
+        "math": "La Sagrada Família alcanzó 172,5 m al instalar el brazo superior de la cruz de la torre de Jesucristo. Usamos esa altura hasta la cruz. 172,5 m ÷ 0,12 m ≈ 1.440 cajas de zapatos.",
+        "assumptions": "Cajas de referencia de 12 cm de alto.",
+        "confidence": "Dimensión documentada + modelo",
+        "sources": [
+          {
+            "title": "Sagrada Família · Construcción de la torre de Jesús",
+            "fact": "La instalación del brazo superior de la cruz llevó la altura de la torre a 172,5 m."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "La Sagrada Família alcanzó 172,5 m al instalar el brazo superior de la cruz de la torre de Jesucristo. Usamos esa altura hasta la cruz.",
+            "Cajas de referencia de 12 cm de alto. Ponemos ambas longitudes en metros y alineamos las piezas sin huecos. El cociente cuenta las piezas que cubrirían esa distancia.",
+            "172,5 m ÷ 0,12 m da unas 1.440 unidades. Si cada pieza representara el doble de longitud, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "La Sagrada Família alcanzó 172,5 m al instalar el brazo superior de la cruz de la torre de Jesucristo. Usamos esa altura hasta la cruz.",
+          "rows": [
+            {
+              "label": "La altura de la torre principal de la Sagrada Família",
+              "value": "172,5 m"
+            },
+            {
+              "label": "Cajas de zapatos",
+              "value": "÷ 0,12 m"
+            }
+          ],
+          "result": "Cajas de zapatos"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: Sagrada Família"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "Emergency architecture",
+        "title": "How many shoeboxes in a row would match the height of the main tower of the Sagrada Família?",
+        "unit": "shoeboxes",
+        "math": "The Sagrada Família reached 172.5 m when the upper arm of the cross was installed on the Tower of Jesus Christ. We use that height, up to the cross. 172.5 m ÷ 0.12 m ≈ 1,440 shoeboxes.",
+        "assumptions": "Reference boxes 12 cm tall.",
+        "confidence": "Documented dimension + model",
+        "sources": [
+          {
+            "title": "Sagrada Família · Construction of the Tower of Jesus",
+            "fact": "Installing the upper arm of the cross brought the tower to a height of 172.5 m."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "The Sagrada Família reached 172.5 m when the upper arm of the cross was installed on the Tower of Jesus Christ. We use that height, up to the cross.",
+            "Reference boxes 12 cm tall. We put both lengths in meters and line up the pieces with no gaps. The quotient counts the pieces that would cover that distance.",
+            "172.5 m ÷ 0.12 m gives about 1,440 units. If each piece had twice the length, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "The Sagrada Família reached 172.5 m when the upper arm of the cross was installed on the Tower of Jesus Christ. We use that height, up to the cross.",
+          "rows": [
+            {
+              "label": "The height of the main tower of the Sagrada Família",
+              "value": "172.5 m"
+            },
+            {
+              "label": "Shoeboxes",
+              "value": "÷ 0.12 m"
+            }
+          ],
+          "result": "Shoeboxes"
+        },
+        "image": {
+          "alt": "Reference photo: Sagrada Família"
+        }
+      }
+    },
+    "daily-v1-9-3-5d95bf1d": {
+      "es": {
+        "revision": 1,
+        "tag": "La tapa más larga",
+        "title": "¿Cuántas cajas de zapatos en fila alcanzarían la distancia media entre los centros de la Tierra y la Luna?",
+        "unit": "cajas de zapatos",
+        "math": "El JPL de la NASA usa 384.400 km como distancia lunar de referencia. La separación real entre los centros cambia durante la órbita. 384.400.000 m ÷ 0,12 m ≈ 3.200.000.000 cajas de zapatos.",
+        "assumptions": "Cajas de referencia de 12 cm de alto.",
+        "confidence": "Dato astronómico + modelo",
+        "sources": [
+          {
+            "title": "NASA JPL · definición de distancia lunar",
+            "fact": "Una distancia lunar de referencia equivale a 384.400 km."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "El JPL de la NASA usa 384.400 km como distancia lunar de referencia. La separación real entre los centros cambia durante la órbita.",
+            "Cajas de referencia de 12 cm de alto. Ponemos ambas longitudes en metros y alineamos las piezas sin huecos. El cociente cuenta las piezas que cubrirían esa distancia.",
+            "384.400.000 m ÷ 0,12 m da unas 3.200.000.000 unidades. Si cada pieza representara el doble de longitud, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "El JPL de la NASA usa 384.400 km como distancia lunar de referencia. La separación real entre los centros cambia durante la órbita.",
+          "rows": [
+            {
+              "label": "Distancia lunar de referencia",
+              "value": "384.400 km"
+            },
+            {
+              "label": "Metros por kilómetro",
+              "value": "× 1.000 m/km"
+            },
+            {
+              "label": "Cajas de zapatos",
+              "value": "÷ 0,12 m"
+            }
+          ],
+          "result": "Cajas de zapatos"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: Croquette"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "The longest tapa",
+        "title": "How many shoeboxes in a row would cover the average distance between the centers of Earth and the Moon?",
+        "unit": "shoeboxes",
+        "math": "NASA's JPL uses 384,400 km as the reference lunar distance. The actual distance between the centers changes along the orbit. 384,400,000 m ÷ 0.12 m ≈ 3,200,000,000 shoeboxes.",
+        "assumptions": "Reference boxes 12 cm tall.",
+        "confidence": "Astronomical figure + model",
+        "sources": [
+          {
+            "title": "NASA JPL · definition of lunar distance",
+            "fact": "One reference lunar distance equals 384,400 km."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "NASA's JPL uses 384,400 km as the reference lunar distance. The actual distance between the centers changes along the orbit.",
+            "Reference boxes 12 cm tall. We put both lengths in meters and line up the pieces with no gaps. The quotient counts the pieces that would cover that distance.",
+            "384,400,000 m ÷ 0.12 m gives about 3,200,000,000 units. If each piece had twice the length, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "NASA's JPL uses 384,400 km as the reference lunar distance. The actual distance between the centers changes along the orbit.",
+          "rows": [
+            {
+              "label": "Reference lunar distance",
+              "value": "384,400 km"
+            },
+            {
+              "label": "Meters per kilometer",
+              "value": "× 1,000 m/km"
+            },
+            {
+              "label": "Shoeboxes",
+              "value": "÷ 0.12 m"
+            }
+          ],
+          "result": "Shoeboxes"
+        },
+        "image": {
+          "alt": "Reference photo: Croquette"
+        }
+      }
+    },
+    "daily-v1-10-3-7032ba57": {
+      "es": {
+        "revision": 1,
+        "tag": "Un baño antes de despegar",
+        "title": "¿Cuántas tazas de desayuno podrías llenar con la capacidad máxima de combustible de un Airbus A380?",
+        "unit": "tazas de desayuno",
+        "math": "El certificado EASA suma 324.339 litros utilizables, incluidos los sistemas. Redondeamos a 320.000 L. 320.000 L ÷ 0,25 L ≈ 1.280.000 tazas de desayuno.",
+        "assumptions": "Tazas de referencia de 250 ml.",
+        "confidence": "Dato del fabricante + modelo",
+        "sources": [
+          {
+            "title": "EASA · Certificado de tipo del Airbus A380, § 3.3",
+            "fact": "El A380-841 y el A380-842 tienen 324.339 litros de combustible utilizable contando los sistemas."
+          }
+        ],
+        "reasoning": {
+          "heading": "De la magnitud grande a las piezas",
+          "steps": [
+            "El certificado EASA suma 324.339 litros utilizables, incluidos los sistemas. Redondeamos a 320.000 L.",
+            "Tazas de referencia de 250 ml. Ponemos ambos volúmenes en litros. Dividimos la capacidad grande entre lo que cabe en un recipiente lleno.",
+            "320.000 L ÷ 0,25 L da unas 1.280.000 unidades. Si cada pieza representara el doble de volumen, harían falta la mitad."
+          ]
+        },
+        "calc": {
+          "intro": "El certificado EASA suma 324.339 litros utilizables, incluidos los sistemas. Redondeamos a 320.000 L.",
+          "rows": [
+            {
+              "label": "Capacidad utilizable redondeada",
+              "value": "≈ 320.000 L"
+            },
+            {
+              "label": "Tazas de desayuno",
+              "value": "÷ 0,25 L"
+            }
+          ],
+          "result": "Tazas de desayuno"
+        },
+        "image": {
+          "alt": "Fotografía de referencia: Airbus A380"
+        }
+      },
+      "en": {
+        "revision": 1,
+        "tag": "A bath before takeoff",
+        "title": "How many breakfast cups could you fill with the maximum fuel capacity of an Airbus A380?",
+        "unit": "breakfast cups",
+        "math": "The EASA certificate adds up to 324,339 usable liters, including the systems. We round to 320,000 L. 320,000 L ÷ 0.25 L ≈ 1,280,000 breakfast cups.",
+        "assumptions": "Reference cups of 250 ml.",
+        "confidence": "Manufacturer figure + model",
+        "sources": [
+          {
+            "title": "EASA · Airbus A380 type certificate, § 3.3",
+            "fact": "The A380-841 and A380-842 have 324,339 liters of usable fuel, counting the systems."
+          }
+        ],
+        "reasoning": {
+          "heading": "From the big quantity to the pieces",
+          "steps": [
+            "The EASA certificate adds up to 324,339 usable liters, including the systems. We round to 320,000 L.",
+            "Reference cups of 250 ml. We put both volumes in liters. We divide the large capacity by what fits in one full container.",
+            "320,000 L ÷ 0.25 L gives about 1,280,000 units. If each piece had twice the volume, you'd need half as many."
+          ]
+        },
+        "calc": {
+          "intro": "The EASA certificate adds up to 324,339 usable liters, including the systems. We round to 320,000 L.",
+          "rows": [
+            {
+              "label": "Usable capacity, rounded",
+              "value": "≈ 320,000 L"
+            },
+            {
+              "label": "Breakfast cups",
+              "value": "÷ 0.25 L"
+            }
+          ],
+          "result": "Breakfast cups"
+        },
+        "image": {
+          "alt": "Reference photo: Airbus A380"
+        }
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@ Las jornadas, las preguntas y sus fotos. Se escriben en el repositorio y la web 
 | `content/banco-base.json` | Preguntas del piloto tal como se publicaron. Base fija del banco |
 | `content/correcciones-web.json` | Correcciones de preguntas que ya solo están en la web |
 | `content/ascension.json`, `content/tendencias*.json` | Bancos de [Ascensión](ascension.md) y [Traza](traza.md) |
-| `content/en/` | El inglés de las preguntas, un archivo por día ([idiomas](idiomas.md#un-día-de-preguntas-en-inglés)). Lo pone `lib/contenido-idioma.mjs` al responder |
+| `content/en/` | El inglés de las preguntas, un archivo por día ([idiomas](idiomas.md#un-día-de-preguntas-en-inglés)). Lo pone `lib/contenido-idioma.mjs` al responder. `solo-web.json` es el de las preguntas que [ya solo están en la web](idiomas.md#lo-que-ya-solo-está-en-la-web) |
 | `content-engine.mjs` | Decide qué jornada toca cada fecha. `LAST_DAY` es el último día con contenido |
 | `lib/publicar.mjs`, `scripts/publicar-contenido.mjs` | Publicación |
 | `lib/generar.mjs`, `scripts/generar-jornada.mjs` | Generación con OpenAI |
@@ -57,7 +57,7 @@ Sin `--prueba` escribe en producción: hace falta permiso del responsable. `node
 | Aún no ha salido | Se cambia y se le pone un id nuevo acabado en `-v2` |
 | Ya se ha jugado y la cifra está mal | Se corrige con el mismo día, posición y unidad y **se sube `revision`** en uno ([0151](../decisiones/0151-corregir-la-cifra-de-preguntas-jugadas.md)) |
 | Ya se ha jugado y la unidad está mal | No se puede cambiar, ni poner otra pregunta en su sitio |
-| La web enseña otra pregunta con ese mismo id | `content/correcciones-web.json`, con el título publicado, su revisión y los campos que cambian |
+| La web enseña otra pregunta con ese mismo id | `content/correcciones-web.json`, con el título publicado, su revisión y los campos que cambian, y su inglés en `content/en/solo-web.json` |
 | Es la de hoy | Espera a que acabe el día: las ligas ya la están usando |
 
 **Antes de subir `revision`, mira que el enunciado publicado sea el mismo que el del repositorio.** Hay identificadores que en la web tienen otra pregunta, y el publicador no compara el título: la cifra nueva caería en la pregunta que no es.
