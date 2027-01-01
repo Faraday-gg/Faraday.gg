@@ -7,13 +7,48 @@ import assert from 'node:assert/strict';
   assert.equal(size('a'.repeat(160)),160);assert.equal(size('¿'+'a'.repeat(159)),160);assert.equal(size('😀'.repeat(200)),160);assert.equal(size('😀'.repeat(5)),0);
   assert.equal(checkProposal({title:'¿cuánto mide el Tajo?',unit:'km',note:''}).title,'¿Cuánto mide el Tajo?');assert.equal(checkProposal({title:'cuánto mide el Tajo',unit:'km',note:''}).title,'¿Cuánto mide el Tajo?');
 }
+// En inglés el título no lleva «¿» (se quita si lo escriben), acaba en «?» y empieza por mayúscula; los límites son los mismos.
+// La vista previa (polish, en dist/comunidad.js) dice lo mismo que el servidor. En español, todo como siempre.
+{
+  const polishCode=/  const polish=text=>\{[\s\S]*?\n  \};/.exec(fs.readFileSync(new URL('../dist/comunidad.js',import.meta.url),'utf8').replace(/\r/g,''))[0];
+  const preview=idioma=>new Function('window',polishCode+'return polish;')({I18n:{idioma}});
+  const saved=(idioma,title)=>conIdioma(idioma,()=>checkProposal({title,unit:'km',note:''}).title);
+  const cases=[
+    ['How many elevators are there in Spain?','How many elevators are there in Spain?','¿How many elevators are there in Spain?'],
+    ['how many elevators are there in Spain','How many elevators are there in Spain?','¿How many elevators are there in Spain?'],
+    ['¿How many elevators are there in Spain?','How many elevators are there in Spain?','¿How many elevators are there in Spain?'],
+    ['In Spain, ¿how many elevators are there?','In Spain, how many elevators are there?','¿In Spain, ¿how many elevators are there?'],
+    ['  is   it more than 100 km  ','Is it more than 100 km?','¿Is it more than 100 km?']
+  ];
+  for(const [typed,english,spanish] of cases){
+    assert.equal(saved('en',typed),english);assert.equal(preview('en')(typed),english);
+    assert.equal(saved('es',typed),spanish,'En español, como antes');assert.equal(preview('es')(typed),spanish,'En español, como antes');
+  }
+  assert.equal(saved('en','¿ how many elevators are there in Spain'),'How many elevators are there in Spain?');assert.equal(preview('en')('¿ how many elevators are there in Spain'),'How many elevators are there in Spain?');
+  assert.equal(preview('en')('¿'),'');assert.equal(preview(undefined)('cuánto mide el Tajo'),'¿Cuánto mide el Tajo?');
+  // De 10 a 160 caracteres con los signos: en inglés sobra el hueco del «¿», así que caben 159 letras y la «?».
+  const size=(idioma,title)=>Array.from(saved(idioma,title)||'').length;
+  assert.equal(saved('en','a'.repeat(159)+'?'),'A'+'a'.repeat(158)+'?','Una de 160 no se recorta');
+  assert.equal(saved('en','a'.repeat(159)),'A'+'a'.repeat(158)+'?');
+  assert.equal(size('en','a'.repeat(160)),160);assert.equal(size('en','¿'+'a'.repeat(158)+'?'),159);assert.equal(size('en','a'.repeat(400)),160);assert.equal(size('en','😀'.repeat(200)),160);
+  assert.equal(size('es','a'.repeat(159)+'?'),160);assert.equal(saved('es','a'.repeat(159)+'?'),'¿A'+'a'.repeat(157)+'?');
+  assert.equal(saved('en','abcdefghi?'),'Abcdefghi?','Justo 10');assert.equal(saved('en','abcdefghij'),'Abcdefghij?');
+  for(const short of ['abcdefghi','¿abcdefgh?','¿¿¿¿¿¿¿¿¿¿¿¿ab','😀'.repeat(5)])assert.equal(saved('en',short),undefined,short);
+  conIdioma('en',()=>assert.match(checkProposal({title:'¿short?',unit:'km',note:''}).error,/at least 10/));
+  // A OpenAI se le pide lo mismo. La petición es falsa: no sale nada a la red.
+  const asked=async idioma=>{let system;await conIdioma(idioma,()=>openaiModerator({apiKey:'prueba',fetch:async(url,options)=>{system=JSON.parse(options.body).input[0].content;throw Error('sin red')}})({title:'x',unit:'km',note:''})).catch(()=>{});return system};
+  const english=await asked('en');
+  assert.match(english,/acabe en «\?» y no lleve «¿»\) y da la unidad de la respuesta en plural y en minúsculas\./);assert.doesNotMatch(english,/empiece por «¿»/);
+  assert.match(await asked('es'),/corrige solo la ortografía del título \(que empiece por «¿» y acabe en «\?»\) y da la unidad de la respuesta en plural y en minúsculas\./);
+}
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {createApi} from '../lib/api.mjs';
 import {fileStore} from '../lib/stores.mjs';
-import {RULES,openRound,closesOn,checkProposal,communityDay,memoryCommunity} from '../lib/comunidad.mjs';
+import {RULES,openRound,closesOn,checkProposal,communityDay,memoryCommunity,openaiModerator} from '../lib/comunidad.mjs';
+import {conIdioma} from '../lib/idioma.mjs';
 import {generateDay} from '../lib/generar.mjs';
 
 const directory=fs.mkdtempSync(path.join(os.tmpdir(),'casi-comunidad-'));
@@ -173,6 +208,29 @@ try{
   r=await progress('guardar',eva,{state:{v:1},delta:-start-70,moves:{otros:-start-70}});
   assert.equal(r.data.coins,0);
   moves=await ledger(eva);assert.deepEqual([moves[0].reason,moves[0].amount,moves[0].balance],['tope',70,0]);assert.equal(total(moves),0);
+
+  // Por la API: el idioma es el de la petición, y lo que OpenAI devuelva con «¿» también se limpia.
+  const inEnglish=async(player,title)=>{
+    const response=await api.handle(new Request('http://casi.test/api/comunidad',{method:'POST',headers:{'Content-Type':'application/json',cookie:'faraday_sesion='+player,'X-Faraday-Idioma':'en'},
+      body:JSON.stringify({action:'proponer',openai:true,title,unit:'elevators',name:'Sam'})}));
+    return {status:response.status,data:await response.json()};
+  };
+  const sam=randomUUID();await progress('guardar',sam,{state:{v:1},delta:400});
+  r=await inEnglish(sam,'¿how many elevators are there in Spain');
+  assert.equal(r.status,200);assert.equal(r.data.title,'How many elevators are there in Spain?');
+  moderation=async proposal=>({ok:true,reason:'',title:'¿'+proposal.title,unit:proposal.unit});
+  r=await inEnglish(sam,'how many bridges are there in Paris?');
+  assert.equal(r.data.title,'How many bridges are there in Paris?');
+  moderation=null;
+  const stored=(await community('ronda',sam)).data.proposals.filter(p=>p.mine);
+  assert.deepEqual(stored.map(p=>p.title).sort(),['How many bridges are there in Paris?','How many elevators are there in Spain?']);
+  // El lunes de la comunidad admite una pregunta sin «¿» (la resuelve el cron, sin idioma).
+  const withoutMark=memoryCommunity(),round='2026-11-30';
+  await withoutMark.propose({id:randomUUID(),round,player:'x',name:'Sam',avatar:{},title:'How many elevators are there in Spain?',unit:'elevators',note:'',createdAt:0},0,3,'2026-11-23');
+  withoutMark.proposals=async()=>[{id:'en-1',round,name:'Sam',avatar:{},title:'How many elevators are there in Spain?',unit:'elevators',note:'',votes:1,status:'abierta'}];
+  const monday=await communityDay({date:round,community:withoutMark,checkUrls:false,log:()=>{},now:new Date(at('2026-11-29')),fill:async()=>[1,2,3].map(n=>({...sample,id:'relleno-'+n,title:'¿Relleno '+n+'?'})),
+    resolve:async candidates=>candidates.map(c=>({id:c.id,ok:true,reason:'',question:{...sample,title:c.title}}))});
+  assert.equal(monday.day.questions[0].title,'How many elevators are there in Spain?');
 
   console.log('comunidad: OK');
 }finally{fs.rmSync(directory,{recursive:true,force:true})}

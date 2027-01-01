@@ -134,8 +134,7 @@ Guías que aún hacen falta: [vigilar los lunes de la comunidad y los retos de O
 
 | Qué | Por qué importa |
 | --- | --- |
-| Retos de OpenAI y lunes de la comunidad | `lib/generar.mjs` solo escribe en español, y las preguntas de la comunidad salen en el idioma de quien las propone, unidad incluida: quien juegue en inglés las verá en español. Hará falta desde el 29-3-2027 y cada lunes cuando se encienda |
-| «¿» en las preguntas de la comunidad | `polish` (`dist/comunidad.js`) y `checkProposal` (`lib/comunidad.mjs`) ponen «¿» delante también a quien propone en inglés |
+| Retos de OpenAI y lunes de la comunidad | `lib/generar.mjs` solo escribe en español, y las preguntas de la comunidad salen en el idioma de quien las propone, unidad incluida: quien juegue en inglés las verá en español. Hace falta cada lunes con preguntas de jugadores y, desde el 29-3-2027, a diario. Tampoco se sabe qué hace con una pregunta en inglés el editor que resuelve el lunes (`resolutionPrompt`), que escribe en español: podría traducirla o ponerle «¿» |
 | Correos para entrar con código | La plantilla está en el panel de Supabase y solo en español |
 | Buscadores | El inglés no tiene dirección propia ni `hreflang`: Google solo ve la web en español |
 | Página que no existe | En la web contesta Vercel y no se ha mirado en qué idioma sale |
