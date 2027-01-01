@@ -112,6 +112,7 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Póker a 375 px | Unas cartas tapan la ficha de otro jugador y la de tu apuesta puede quedar sobre las comunes (`dist/casino.css`) |
 | Duelo a 320 px | Un apodo largo en «está pensando» puede quedar tapado por «Confirmar» |
 | Duelo de Ascensión a 375 px | El panel de la pregunta queda en una columna estrecha encima del dibujo, con el texto partido palabra a palabra, y «Confirmar» se sale. Visto en Chrome a 375 px, en español y en inglés; falta verlo en un móvil (`dist/duel-games.js`, `dist/ascension.css`) |
+| Estampados largos de la espalda | CALCULISTA, DOCTORANDO, CIENTÍFICO, ESTIMADOR, RACHA DE 30 y EN EL CLAVO pierden el borde de las letras de los lados, también en español. Se arregla bajando el ancho máximo de `word` (`dist/avatar3d.js`) |
 | Teclas del Salón a 375 px | La tira de teclas (WASD…) se corta por los lados y en un móvil sobra |
 
 ### Contenido

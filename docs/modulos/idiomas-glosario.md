@@ -138,6 +138,8 @@ Los nombres de las piezas están en `idiomas/en/avatar.json`: quien repita uno e
 | Corriente continua · En el clavo · Duelista | Direct current · Spot-on · Duelist |
 | Cable pelado · Alta tensión · Jaula de Faraday | Bare wire · High voltage · Faraday cage |
 
+Los estampados de la espalda llevan la forma corta (CRUNCHER, PHD, 30 DAYS, en `idiomas/en/avatar3d.json`): uno más largo sale diminuto y con las letras de los lados cortadas.
+
 El orden es color, marca y prenda («Navy Por Poco tee»). Las marcas de la casa no se traducen (Inercia, Calambre, Pararrayos, Hilo de Cobre, Casa Leyden, Por Poco).
 
 ### El Salón, las medallas y los cofres
