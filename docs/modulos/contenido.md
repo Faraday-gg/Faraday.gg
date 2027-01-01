@@ -64,7 +64,7 @@ Sin `--prueba` escribe en producción: hace falta permiso del responsable. `node
 
 ## Generación diaria
 
-El código crea cada noche, a las 00:01 de Madrid, la jornada del día siguiente con OpenAI y búsqueda web. La llaman `pg_cron` de Supabase y, de respaldo, el cron de Vercel, en `/api/generar-dia` con `CRON_SECRET`. **Necesita unos pasos de activación:** [activar la jornada diaria](../mejoras/activar-jornada-diaria.md). Si está encendida o no lo dice [estado](../estado.md).
+El código crea cada noche, a las 00:01 de Madrid, la jornada del día siguiente con OpenAI y búsqueda web. La llaman `pg_cron` de Supabase y, de respaldo, el cron de Vercel, en `/api/generar-dia` con `CRON_SECRET`. Si está encendida lo dice [estado](../estado.md); cómo comprobarla, apagarla y cuánto cuesta, la [guía](../mejoras/activar-jornada-diaria.md).
 
 - **Lo escrito a mano manda, salvo los lunes con preguntas de la comunidad.** No toca una jornada con respuestas ni una generada completa. Sí sustituye una del banco automático que nadie haya jugado.
 - El domingo prepara el lunes con las [preguntas de la comunidad](social.md#preguntas-de-la-comunidad), con varios intentos. Si aún no ha podido, responde 502 y `pendiente`.

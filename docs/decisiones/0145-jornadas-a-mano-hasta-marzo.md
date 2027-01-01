@@ -10,7 +10,7 @@
 
 ## Contexto
 
-Las jornadas escritas a mano acababan el 14 de diciembre de 2026. Desde el 15 tenía que crearlas cada noche la generación con OpenAI, pero nunca se activó ([pasos pendientes](../mejoras/activar-jornada-diaria.md)). La web se quedó sin reto nuevo.
+Las jornadas escritas a mano acababan el 14 de diciembre de 2026. Desde el 15 tenía que crearlas cada noche la generación con OpenAI, pero no se activó hasta el 1 de enero de 2027. La web se quedó sin reto nuevo.
 
 ## Decisión
 

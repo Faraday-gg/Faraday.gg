@@ -2,7 +2,7 @@
 
 Lo que hoy sigue sin arreglar en lo que ya existe, por orden. Una fila por problema. **Al resolverlo, se borra la fila.** Las propuestas nuevas van en [ideas](../ideas/README.md).
 
-Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de OpenAI](activar-jornada-diaria.md) y [datos de las preguntas por vigilar](auditoria-preguntas.md).
+Guías que aún hacen falta: [vigilar los lunes de la comunidad y los retos de OpenAI](activar-jornada-diaria.md) y [datos de las preguntas por vigilar](auditoria-preguntas.md).
 
 ## Con fecha
 
@@ -11,7 +11,7 @@ Guías que aún hacen falta: [encender los lunes de la comunidad y los retos de 
 | Diez unidades de colección de prueba, antes del 1-2-2027 | Los números 1 a 5 de `voltio` y de `amperio` están en la cuenta de Luis y no los compró nadie. Para quitarlos se borran esas filas de `collectibles` y se pone `minted` a 0 en `edition_counters`, **solo si no se ha emitido ninguna más**. | Decide Luis, con la limpieza de datos de prueba |
 | Foto del toro de Osborne, antes del 9-2-2027 | Sale ese día (`content/jornadas/2027-02-09.json`). La licencia cubre la foto, no la figura ni la marca, y Apple lo mira (norma 5.2). | Cambiar la foto |
 | Temporada 3 del pase, antes del 29-3-2027 | La 2 acaba el 28 de marzo (`lib/pase.mjs`). Sin otra tabla, el pase desaparece de Misiones y solo queda el aviso para recoger lo ganado. | Diseñarla |
-| Más retos, antes del 29-3-2027 | Los escritos a mano acaban el 28 de marzo. Sin ellos, la web se queda sin reto propio de cada día. | Escribir más o [encender la generación](activar-jornada-diaria.md) |
+| Más retos, antes del 29-3-2027 | Los escritos a mano acaban el 28 de marzo. Desde el 29 los escribe OpenAI, [unos 15 $ al mes](activar-jornada-diaria.md#cuánto-cuesta) aunque no juegue nadie, y sin saldo la web se queda sin reto. | Escribir más, o meter saldo |
 | LaLiga en Ascensión, julio de 2027 | La categoría `laliga-2026-27` es la de la temporada en curso: hay que cambiar ascensos y descensos cada verano. | Que acabe la temporada |
 
 ## Antes de vender Plus
