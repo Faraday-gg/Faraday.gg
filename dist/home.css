@@ -52,6 +52,15 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
 .home-header .home-account { background: var(--ink); color: var(--paper); padding-inline: 13px; }
 .home-header .home-account.is-signed { padding: 0; }
 .home-header .home-menu-toggle { width: 40px; height: 40px; background: transparent; }
+/* El idioma: los dos a la vista y el que está puesto, relleno. El ancho es fijo para que no se mueva al cambiar, y «Entrar»
+   mide lo mismo que «Sign in» por lo mismo. La zona de toque es más alta que la pastilla. */
+.home-idioma { display: flex; flex: none; padding: 3px; border-radius: 40px; background: var(--cream); }
+.home-idioma button { position: relative; width: 32px; height: 28px; padding: 0; border: 0; border-radius: 40px; background: none; color: var(--muted); font: 700 12px/1 var(--font); }
+.home-idioma button::after { content: ""; position: absolute; inset: -8px 0; }
+.home-idioma button[aria-pressed=true] { background: var(--ink); color: var(--paper); cursor: default; }
+.home-idioma button:focus-visible { z-index: 1; outline-offset: 2px; }
+@media (hover: hover) { .home-idioma button[aria-pressed=false]:hover { color: var(--ink); } }
+.home-header .home-account:not(.is-signed) { min-width: 73px; }
 .home-friends {
   display: grid;
   place-items: center;
@@ -480,13 +489,16 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
 #social-message-form { display: flex; gap: 7px; margin: 10px 0; }
 .social-block { background: transparent; border: 0; text-decoration: underline; color: #773223; font-size: 13px; padding: 8px 0; }
 
-/* De 961 a 1100 px (un iPad tumbado) la cabecera completa va justa: se aprieta para que no se parta ni se salga. */
-@media (min-width: 961px) and (max-width: 1100px) {
+/* De 961 a 1140 px (un iPad tumbado) la cabecera completa va justa: se aprieta para que no se parta ni se salga. */
+@media (min-width: 961px) and (max-width: 1140px) {
   .home-header-inner { gap: 8px; }
   .home-header .home-brand { font-size: 21px; }
   .home-header .brand-mark { width: 31px; height: 31px; font-size: 23px; }
   .home-nav, .home-nav > div { gap: 2px; }
   .home-nav button { padding-inline: clamp(3px,calc((100vw - 930px)*.08),8px); font-size: 12px; }
+  .home-header .home-actions { gap: 5px; }
+  .home-header .home-profile { padding-right: 10px; }
+  .home-idioma button { width: 28px; }
 }
 @media (max-width: 960px) {
   .home-header-inner, .home { width: calc(100% - 28px); }
@@ -497,7 +509,10 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
   .home-header .brand-mark { width: 31px; height: 31px; font-size: 24px; }
   .home-header .home-actions { gap: 5px; }
   .home-header .home-account { min-width: 36px; height: 36px; padding-inline: 9px; font-size: 13px; }
+  .home-header .home-account:not(.is-signed) { min-width: 61px; }
   .home-header .home-account.is-signed { width: 36px; }
+  .home-idioma button { width: 27px; height: 26px; }
+  .home-idioma button::after { inset: -9px 0; }
   .home-header .home-profile { padding: 4px 7px 4px 4px; }
   .home-header .home-profile .duel-avatar.small { width: 24px; height: 24px; }
   .home-header .home-menu-toggle, .home-friends { width: 36px; height: 36px; }
@@ -582,6 +597,22 @@ html:has(.home-screen) { overflow: hidden; overscroll-behavior: none; }
   .home-header .home-brand::after { inset: -9px 0; }
   .home-header .home-profile { padding-inline: 5px; }
   .home-header .home-profile .duel-avatar.small { display: none; }
+  .home-idioma { padding: 2px; }
+  .home-idioma button { width: 25px; }
+}
+
+/* En un móvil y sin sesión está además «Entrar»: el botón del perfil va sin avatar y el logo encoge con la pantalla. */
+@media (max-width: 430px) {
+  .home-actions:has(.home-account:not(.is-signed)) .home-profile { padding-inline: 6px; }
+  .home-actions:has(.home-account:not(.is-signed)) .duel-avatar.small { display: none; }
+  .home-header .home-account:not(.is-signed) { min-width: 57px; padding-inline: 7px; }
+  .home-header-inner:has(.home-account:not(.is-signed)) .home-brand { font-size: clamp(15px,calc(15px + (100vw - 320px)*.055),18px); }
+  .home-header-inner:has(.home-account:not(.is-signed)) .brand-mark { width: 1.1em; height: 1.1em; font-size: 1.3em; }
+}
+@media (max-width: 370px) {
+  .home-header .home-account:not(.is-signed) { min-width: 50px; padding-inline: 5px; font-size: 12px; }
+  .home-actions:has(.home-account:not(.is-signed)) .home-profile { padding-inline: 4px; }
+  .home-actions:has(.home-account:not(.is-signed)) .home-profile-text { font-size: 11px; }
 }
 
 /* Con poca altura amigos.css oculta la lista: no hay sitio que reservar. */
